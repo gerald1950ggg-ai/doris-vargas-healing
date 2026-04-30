@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Shaman's Guide to Distance Healing — Doris Vargas, MA</title>
+  <meta name="description" content="5 Practices to Reconnect With Your Soul — From Anywhere. A free guide by Doris Vargas, MA — Licensed Psychotherapist & Shamanic Practitioner.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --earth: #5d3a1a;
+      --terra: #a0522d;
+      --gold: #c2a36b;
+      --sand: #dcc9a3;
+      --cream: #faf6f0;
+      --deep: #2d1810;
+      --sage: #6b7c5e;
+      --ink: #1e2825;
+      --muted: #5a5a5a;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.7;
+    }
+
+    /* HERO / COVER */
+    .cover {
+      background: linear-gradient(135deg, var(--deep) 0%, var(--earth) 40%, var(--terra) 100%);
+      color: white;
+      padding: 80px 24px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(194,163,107,0.15) 0%, transparent 60%);
+    }
+    .cover-inner { position: relative; max-width: 680px; margin: 0 auto; }
+    .cover-eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .cover h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700; line-height: 1.2; margin-bottom: 12px;
+    }
+    .cover h1 em { font-style: italic; color: var(--gold); }
+    .cover-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 3vw, 24px);
+      font-style: italic; opacity: 0.9; margin-bottom: 24px;
+    }
+    .cover-byline {
+      font-size: 14px; font-weight: 600; letter-spacing: 1px; opacity: 0.8;
+    }
+    .cover-divider {
+      width: 60px; height: 2px; background: var(--gold);
+      margin: 28px auto;
+    }
+    .cover-free-badge {
+      display: inline-block; padding: 8px 20px;
+      border: 2px solid var(--gold); border-radius: 50px;
+      color: var(--gold); font-size: 13px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+
+    /* MAIN CONTENT */
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    /* NOTE FROM DORIS */
+    .doris-note {
+      padding: 56px 0 40px;
+    }
+    .section-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--terra); margin-bottom: 12px;
+    }
+    .doris-note h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 600; color: var(--deep); margin-bottom: 20px;
+    }
+    .doris-note p {
+      font-size: 16px; color: var(--muted); margin-bottom: 16px;
+      max-width: 640px;
+    }
+
+    /* PRACTICES */
+    .practices { padding: 8px 0 64px; }
+    .practice-card {
+      background: white;
+      border-radius: 12px;
+      border-left: 5px solid var(--gold);
+      box-shadow: 0 4px 24px rgba(93,58,26,0.08);
+      padding: 36px 40px;
+      margin-bottom: 32px;
+      break-inside: avoid;
+    }
+    .practice-number {
+      font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--terra); margin-bottom: 8px;
+    }
+    .practice-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px; font-weight: 700; color: var(--deep); margin-bottom: 6px;
+    }
+    .practice-card .subtitle {
+      font-size: 14px; color: var(--terra); font-style: italic; margin-bottom: 20px;
+    }
+    .practice-what {
+      background: var(--cream); border-radius: 8px; padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .practice-what strong {
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--sage); display: block; margin-bottom: 6px;
+    }
+    .practice-what p { font-size: 15px; color: var(--muted); }
+
+    .practice-steps {
+      margin: 0 0 20px 0; padding-left: 0; list-style: none;
+      counter-reset: step;
+    }
+    .practice-steps li {
+      counter-increment: step;
+      display: flex; gap: 14px; margin-bottom: 10px;
+      font-size: 15px; color: var(--ink);
+    }
+    .practice-steps li::before {
+      content: counter(step);
+      flex-shrink: 0; width: 26px; height: 26px;
+      background: var(--terra); color: white;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; margin-top: 2px;
+    }
+
+    .practice-quote {
+      border-left: 3px solid var(--gold);
+      padding: 12px 20px;
+      font-style: italic; font-size: 15px;
+      color: var(--muted); margin: 20px 0;
+      background: #fff9f2; border-radius: 0 8px 8px 0;
+    }
+
+    .practice-when {
+      background: #f5f0e8; border-radius: 8px; padding: 14px 20px;
+      font-size: 14px; color: var(--earth);
+    }
+    .practice-when strong {
+      display: block; font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--sage); margin-bottom: 4px;
+    }
+
+    .practice-spanish {
+      margin-top: 16px; padding: 12px 16px;
+      border: 1px solid var(--sand); border-radius: 8px;
+      font-size: 14px; color: var(--muted); font-style: italic;
+    }
+    .practice-spanish span {
+      font-style: normal; font-weight: 600; color: var(--terra); margin-right: 6px;
+    }
+
+    /* NEXT STEPS */
+    .next-steps {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(93,58,26,0.08);
+      padding: 40px;
+      margin-bottom: 40px;
+    }
+    .next-steps h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 600; color: var(--deep); margin-bottom: 16px;
+    }
+    .next-steps p { font-size: 16px; color: var(--muted); margin-bottom: 16px; }
+    .cta-links { margin: 24px 0; }
+    .cta-links a {
+      display: block; padding: 14px 20px;
+      background: var(--cream); border-radius: 8px;
+      font-weight: 600; font-size: 15px; color: var(--earth);
+      text-decoration: none; margin-bottom: 10px;
+      border-left: 4px solid var(--gold);
+      transition: background 0.2s;
+    }
+    .cta-links a:hover { background: var(--sand); }
+    .cta-links a .arrow { color: var(--terra); margin-right: 10px; }
+
+    /* CTA SECTION */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--deep) 0%, var(--earth) 100%);
+      color: white; border-radius: 12px; padding: 40px;
+      text-align: center; margin-bottom: 48px;
+    }
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 600; margin-bottom: 12px;
+    }
+    .cta-banner p { opacity: 0.85; font-size: 16px; max-width: 480px; margin: 0 auto 24px; }
+    .btn-primary {
+      display: inline-block; padding: 16px 40px;
+      background: var(--gold); color: var(--deep);
+      font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+      text-decoration: none; border-radius: 4px;
+      transition: background 0.3s;
+    }
+    .btn-primary:hover { background: var(--sand); }
+    .cta-contact {
+      margin-top: 16px; font-size: 13px; opacity: 0.7;
+    }
+    .cta-contact a { color: var(--gold); text-decoration: none; }
+
+    /* BIO */
+    .bio-section {
+      border-top: 2px solid var(--sand); padding: 48px 0 56px;
+    }
+    .bio-card {
+      background: white; border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(93,58,26,0.06);
+      padding: 36px 40px;
+    }
+    .bio-card .section-label { margin-bottom: 8px; }
+    .bio-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px; font-weight: 700; color: var(--deep); margin-bottom: 16px;
+    }
+    .bio-card p { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+    .cred-pills {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
+    }
+    .pill {
+      padding: 6px 14px; border-radius: 50px;
+      font-size: 13px; font-weight: 600;
+      background: var(--cream); color: var(--earth);
+      border: 1px solid var(--sand);
+    }
+    .bio-footer {
+      margin-top: 24px; padding-top: 20px;
+      border-top: 1px solid var(--sand);
+      font-size: 13px; color: var(--muted); font-style: italic;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--deep); color: rgba(255,255,255,0.6);
+      padding: 28px 24px; text-align: center; font-size: 13px;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* NAV BAR */
+    .nav-bar {
+      background: white; border-bottom: 1px solid var(--sand);
+      padding: 12px 24px; text-align: center;
+      font-size: 13px; color: var(--muted);
+    }
+    .nav-bar a {
+      color: var(--terra); text-decoration: none; font-weight: 600; margin: 0 8px;
+    }
+    .nav-bar a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .practice-card { padding: 24px 20px; }
+      .next-steps, .bio-card, .cta-banner { padding: 24px 20px; }
+      .cover { padding: 60px 20px 48px; }
+    }
+
+    @media print {
+      .nav-bar, .cta-banner { display: none; }
+      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .practice-card { break-inside: avoid; box-shadow: none; border: 1px solid var(--sand); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-bar">
+    <a href="remote-shamanic-healing.html">← Remote Healing Sessions</a>
+    <span>·</span>
+    <a href="lead-magnet-guia-chamana.html">🇪🇸 Versión en Español</a>
+    <span>·</span>
+    <a href="https://www.emboldenedwomenrise.com">emboldenedwomenrise.com</a>
+  </div>
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-inner">
+      <div class="cover-eyebrow">Emboldened Women Rise</div>
+      <h1>A Shaman's Guide to<br><em>Distance Healing</em></h1>
+      <p class="cover-sub">5 Practices to Reconnect With Your Soul —<br>From Anywhere</p>
+      <div class="cover-divider"></div>
+      <p class="cover-byline">By Doris Vargas, MA — Licensed Psychotherapist & Shamanic Practitioner</p>
+      <div style="margin-top:24px;">
+        <span class="cover-free-badge">Free Guide</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTE FROM DORIS -->
+  <section class="doris-note">
+    <div class="wrap">
+      <div class="section-label">A Personal Note</div>
+      <h2>From Doris</h2>
+      <p>For 25 years, I've walked between two worlds — the clinical world of psychotherapy and the ancient world of shamanic healing. What I've learned is this: the most profound healing happens when we honor both.</p>
+      <p>You don't need to be in the same room as a healer. You don't need to travel to a mountain (though you're welcome to visit mine). You need willingness, a quiet space, and the understanding that healing is not bound by distance.</p>
+      <p>These five practices are ones I share with my clients between sessions. They're simple. They're real. <strong>And they work.</strong></p>
+    </div>
+  </section>
+
+  <!-- PRACTICES -->
+  <section class="practices">
+    <div class="wrap">
+
+      <!-- PRACTICE 1 -->
+      <div class="practice-card">
+        <div class="practice-number">Practice 1</div>
+        <h2>The Grounding Breath</h2>
+        <p class="subtitle">Respiración de Raíz</p>
+        <div class="practice-what">
+          <strong>What it does</strong>
+          <p>Brings you out of your spinning mind and into your body. This is the foundation of all healing work.</p>
+        </div>
+        <ol class="practice-steps">
+          <li>Sit or stand with bare feet on the ground if possible</li>
+          <li>Close your eyes</li>
+          <li>Breathe in through your nose for 4 counts — imagine drawing earth energy up through your feet</li>
+          <li>Hold for 4 counts — feel the energy settle in your belly</li>
+          <li>Exhale through your mouth for 6 counts — let it flow back down like roots</li>
+          <li>Repeat 7 times (the sacred number in many traditions)</li>
+        </ol>
+        <div class="practice-quote">
+          "In shamanic tradition, the breath is the bridge between worlds. Your exhale is an offering to the earth. Your inhale is the earth's gift to you."
+        </div>
+        <div class="practice-when">
+          <strong>When to use it</strong>
+          Before any important decision, when anxiety rises, when you feel disconnected, or first thing in the morning before the world reaches you.
+        </div>
+      </div>
+
+      <!-- PRACTICE 2 -->
+      <div class="practice-card">
+        <div class="practice-number">Practice 2</div>
+        <h2>The Four-Direction Check-In</h2>
+        <div class="practice-what">
+          <strong>What it does</strong>
+          <p>A daily compass reading of your inner landscape. Most people only notice how they feel when something is very wrong. This practice builds awareness before crisis.</p>
+        </div>
+        <p style="font-size:15px; color:var(--muted); margin-bottom:16px;">Sit quietly for 2 minutes. Ask yourself these four questions — one for each direction:</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+          <div style="background:var(--cream); border-radius:8px; padding:16px;">
+            <div style="font-weight:700; color:var(--terra); font-size:13px; margin-bottom:6px;">🌅 EAST — Mind</div>
+            <p style="font-size:14px; color:var(--muted);">What thought keeps returning today? Don't judge it. Just notice.</p>
+          </div>
+          <div style="background:var(--cream); border-radius:8px; padding:16px;">
+            <div style="font-weight:700; color:var(--terra); font-size:13px; margin-bottom:6px;">🌞 SOUTH — Emotion</div>
+            <p style="font-size:14px; color:var(--muted);">What am I feeling in my body right now? Where is it sitting?</p>
+          </div>
+          <div style="background:var(--cream); border-radius:8px; padding:16px;">
+            <div style="font-weight:700; color:var(--terra); font-size:13px; margin-bottom:6px;">🌙 WEST — Spirit</div>
+            <p style="font-size:14px; color:var(--muted);">What is my intuition whispering that I haven't listened to?</p>
+          </div>
+          <div style="background:var(--cream); border-radius:8px; padding:16px;">
+            <div style="font-weight:700; color:var(--terra); font-size:13px; margin-bottom:6px;">⛰️ NORTH — Action</div>
+            <p style="font-size:14px; color:var(--muted);">What one thing could I do today that honors what I just noticed?</p>
+          </div>
+        </div>
+        <p style="font-size:15px; color:var(--muted); margin-bottom:16px;">Write one sentence for each. That's it. No journal pages. No analysis. One sentence, four directions.</p>
+        <div class="practice-when">
+          <strong>When to use it</strong>
+          Morning. Every morning. Even when you don't feel like it — especially when you don't feel like it.
+        </div>
+      </div>
+
+      <!-- PRACTICE 3 -->
+      <div class="practice-card">
+        <div class="practice-number">Practice 3</div>
+        <h2>Ancestral Gratitude</h2>
+        <p class="subtitle">Gratitud Ancestral</p>
+        <div class="practice-what">
+          <strong>What it does</strong>
+          <p>Reconnects you to the lineage that carries you. In shamanic understanding, we are never alone — our ancestors walk with us. But modern life cuts us off from this support.</p>
+        </div>
+        <ol class="practice-steps">
+          <li>Light a candle (any candle)</li>
+          <li>Say aloud: <em>"I honor those who came before me. I carry your strength. I am not alone."</em></li>
+          <li>Sit with the flame for one minute</li>
+          <li>If a name or face arises — a grandmother, a great-uncle, anyone — speak their name</li>
+          <li>Blow out the candle when you feel complete</li>
+        </ol>
+        <div class="practice-spanish">
+          <span>En español:</span> "Honro a quienes vinieron antes que yo. Llevo su fuerza. No estoy sola."
+        </div>
+        <div class="practice-when" style="margin-top:16px;">
+          <strong>When to use it</strong>
+          Weekly, or whenever you feel isolated, untethered, or like you're carrying something too heavy for one person.
+        </div>
+      </div>
+
+      <!-- PRACTICE 4 -->
+      <div class="practice-card">
+        <div class="practice-number">Practice 4</div>
+        <h2>The Release Walk</h2>
+        <div class="practice-what">
+          <strong>What it does</strong>
+          <p>Moves stagnant energy through the body. In shamanic practice, emotions aren't just thoughts — they're energy that gets trapped. Movement releases them.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:20px;">
+          <div style="background:var(--cream); border-radius:8px; padding:16px; text-align:center;">
+            <div style="font-size:24px; margin-bottom:8px;">🌑</div>
+            <div style="font-weight:700; font-size:13px; color:var(--earth); margin-bottom:6px;">First 5 min</div>
+            <p style="font-size:13px; color:var(--muted);">Name what you're carrying: "Worry. Anger. Grief. That conversation."</p>
+          </div>
+          <div style="background:var(--cream); border-radius:8px; padding:16px; text-align:center;">
+            <div style="font-size:24px; margin-bottom:8px;">🌓</div>
+            <div style="font-weight:700; font-size:13px; color:var(--earth); margin-bottom:6px;">Middle 5 min</div>
+            <p style="font-size:13px; color:var(--muted);">Walk in silence. Just feel. Nothing to name, nothing to fix.</p>
+          </div>
+          <div style="background:var(--cream); border-radius:8px; padding:16px; text-align:center;">
+            <div style="font-size:24px; margin-bottom:8px;">🌕</div>
+            <div style="font-weight:700; font-size:13px; color:var(--earth); margin-bottom:6px;">Last 5 min</div>
+            <p style="font-size:13px; color:var(--muted);">Name what you're grateful for: "My breath. The sky. My resilience."</p>
+          </div>
+        </div>
+        <div class="practice-quote">
+          The shift from naming burdens to naming blessings is the healing. You're not pretending the heavy things don't exist. You're reminding your body that they're not <em>all</em> that exists.
+        </div>
+        <div class="practice-when">
+          <strong>When to use it</strong>
+          When you're stuck in a loop. When your chest is tight. When you've been staring at screens too long. When grief is heavy.
+        </div>
+      </div>
+
+      <!-- PRACTICE 5 -->
+      <div class="practice-card">
+        <div class="practice-number">Practice 5</div>
+        <h2>Evening Soul Retrieval</h2>
+        <p class="subtitle">The 3-Breath Return</p>
+        <div class="practice-what">
+          <strong>What it does</strong>
+          <p>In shamanic tradition, we lose pieces of ourselves — to trauma, to heartbreak, to the demands of others. This practice calls those pieces back.</p>
+        </div>
+        <ol class="practice-steps">
+          <li>Lie down at the end of the day</li>
+          <li>Place one hand on your heart, one on your belly</li>
+          <li>Take a deep breath and say: <em>"I call back the energy I gave away today."</em></li>
+          <li>Second breath: <em>"I call back the parts of me I left in other people's stories."</em></li>
+          <li>Third breath: <em>"I am whole. I am here. I am home."</em></li>
+          <li>Rest in silence for as long as feels right</li>
+        </ol>
+        <div class="practice-quote">
+          This is a simplified version of soul retrieval work. It won't replace a full shamanic session, but practiced daily, it builds a relationship between you and the parts of yourself that have been wandering.
+        </div>
+        <div class="practice-when">
+          <strong>When to use it</strong>
+          Every night. Make it a ritual. Your soul will start to trust that you're coming back for it.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHAT COMES NEXT -->
+  <section style="background:white; padding:56px 0;">
+    <div class="wrap">
+      <div class="next-steps">
+        <div class="section-label">What Comes Next</div>
+        <h2>These Practices Are Seeds</h2>
+        <p>They'll grow something in you if you tend them. But they're not a substitute for deep healing work with a guide.</p>
+        <p>If something in you stirred while reading this — if you recognized yourself in the disconnection, the heaviness, the longing for something your mind can't name — that's your signal.</p>
+        <p><strong>I offer remote shamanic healing sessions by phone, serving clients worldwide.</strong> No matter where you are, we can do this work together. All sessions available in English and Spanish.</p>
+        <div class="cta-links">
+          <a href="#book"><span class="arrow">→</span> Book a free 15-minute discovery call</a>
+          <a href="remote-shamanic-healing.html"><span class="arrow">→</span> Learn more about remote healing sessions</a>
+          <a href="tel:7204423818"><span class="arrow">→</span> Call or text: (720) 442-3818</a>
+        </div>
+        <p style="font-size:14px; color:var(--muted); font-style:italic;">You don't need to be broken to seek healing. You just need to be ready.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section style="padding:48px 24px;">
+    <div class="wrap">
+      <div class="cta-banner" id="book">
+        <h2>Ready to Go Deeper?</h2>
+        <p>Book a free 15-minute discovery call — no pressure, no commitment. Just a conversation about where you are and whether this work is right for you.</p>
+        <a href="#" class="btn-primary">Book Your Free Call</a>
+        <div class="cta-contact">
+          <p>Or call directly: <a href="tel:7204423818">(720) 442-3818</a></p>
+          <p style="margin-top:6px;">Email: <a href="mailto:doris@emboldenedwomenrise.com">doris@emboldenedwomenrise.com</a></p>
+          <p style="margin-top:6px;"><a href="https://www.emboldenedwomenrise.com">emboldenedwomenrise.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIO -->
+  <section class="bio-section">
+    <div class="wrap">
+      <div class="bio-card">
+        <div class="section-label">About the Author</div>
+        <h2>Doris Vargas, MA</h2>
+        <p>Doris is a licensed psychotherapist, shamanic practitioner, folk herbalist, and AcuDetox practitioner based in the Colorado mountains. With 25+ years of experience, she bridges the clinical and the sacred — guiding people through grief, trauma, addiction, life transitions, and the deep call of the soul.</p>
+        <p>She is bilingual (English/Spanish) and serves clients worldwide through remote phone sessions.</p>
+        <div class="cred-pills">
+          <span class="pill">🎓 MA, Contemplative Psychotherapy — Naropa</span>
+          <span class="pill">📋 Licensed Psychotherapist (LPC), Colorado</span>
+          <span class="pill">🌿 Shamanic Practitioner — 25+ Years</span>
+          <span class="pill">🌱 Folk Herbalist</span>
+          <span class="pill">🔵 AcuDetox Practitioner (NADA)</span>
+          <span class="pill">🌎 Bilingual — English & Spanish</span>
+          <span class="pill">❤️ EMDR Level 1 · PACT Level 1</span>
+          <span class="pill">🏔️ Nederland, Colorado</span>
+        </div>
+        <div class="bio-footer">
+          Emboldened Women Rise · Nederland, Colorado · <a href="https://www.emboldenedwomenrise.com" style="color:var(--terra);">emboldenedwomenrise.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Doris Vargas, MA · Licensed Psychotherapist · Shamanic Practitioner</p>
+    <p style="margin-top:6px;"><a href="https://www.emboldenedwomenrise.com">emboldenedwomenrise.com</a> · Nederland, Colorado</p>
+    <p style="margin-top:6px;">Serving clients worldwide by phone · Sesiones en español disponibles</p>
+  </footer>
+
+</body>
+</html>

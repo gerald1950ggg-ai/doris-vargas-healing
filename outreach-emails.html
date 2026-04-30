@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outreach Email Templates — Doris Vargas | Emboldened Women Rise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --earth: #5d3a1a;
+      --terra: #a0522d;
+      --gold: #c2a36b;
+      --sand: #dcc9a3;
+      --cream: #faf6f0;
+      --deep: #2d1810;
+      --sage: #6b7c5e;
+      --ink: #1e2825;
+      --muted: #5a5a5a;
+    }
+
+    body { font-family: 'Lato', sans-serif; color: var(--ink); background: var(--cream); line-height: 1.7; }
+
+    .page-header {
+      background: linear-gradient(135deg, var(--deep) 0%, var(--earth) 40%, var(--terra) 100%);
+      color: white; padding: 48px 24px 40px; text-align: center;
+    }
+    .page-header .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .page-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 4vw, 36px); font-weight: 700; margin-bottom: 12px; }
+    .page-header .meta { font-size: 14px; opacity: 0.75; }
+    .page-header .badge { display: inline-block; margin-top: 16px; padding: 6px 16px; background: rgba(194,163,107,0.2); border: 1px solid var(--gold); border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); }
+
+    .main-content { padding: 48px 24px 80px; max-width: 860px; margin: 0 auto; }
+
+    /* TOC */
+    .toc {
+      background: white; border-radius: 12px; padding: 28px 32px;
+      margin-bottom: 48px; border: 1px solid var(--sand);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    }
+    .toc h2 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--deep); margin-bottom: 16px; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin-bottom: 8px; }
+    .toc a { color: var(--terra); text-decoration: none; font-weight: 600; }
+    .toc a:hover { text-decoration: underline; }
+    .toc .toc-sub { font-size: 13px; color: var(--muted); font-weight: 400; }
+
+    /* SECTION LABEL */
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--terra); margin-bottom: 8px; }
+
+    /* EMAIL CARD */
+    .email-card {
+      background: white; border-radius: 12px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      margin-bottom: 48px; overflow: hidden;
+      border: 1px solid var(--sand);
+    }
+    .email-card-header {
+      background: linear-gradient(135deg, var(--earth) 0%, var(--terra) 100%);
+      padding: 28px 32px; color: white;
+    }
+    .email-card-num { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .email-card-header h2 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: white; margin-bottom: 10px; }
+    .email-use-for { font-size: 13px; opacity: 0.85; line-height: 1.6; }
+
+    .email-card-body { padding: 32px; }
+
+    /* SUBJECT LINES */
+    .subject-block { margin-bottom: 24px; }
+    .subject-block-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
+    .subject-options { display: flex; flex-direction: column; gap: 8px; }
+    .subject-line {
+      background: var(--cream); border: 1px solid var(--sand); border-radius: 8px;
+      padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--deep);
+      font-family: monospace;
+      cursor: text; user-select: all;
+    }
+    .subject-line:hover { background: #f0ece6; }
+
+    /* EMAIL BODY */
+    .email-body-block { margin-bottom: 24px; }
+    .email-body-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); margin-bottom: 12px; }
+    .email-text {
+      background: #fdfaf6; border: 1px solid var(--sand); border-radius: 10px;
+      padding: 28px 30px;
+      font-size: 15px; line-height: 1.8; color: var(--ink);
+      white-space: pre-wrap;
+      font-family: Georgia, 'Times New Roman', serif;
+      position: relative;
+    }
+    .email-text strong { font-weight: 700; }
+    .email-text em { color: var(--terra); }
+
+    .email-text .signature {
+      margin-top: 16px; padding-top: 16px;
+      border-top: 1px solid var(--sand);
+      font-size: 14px; color: var(--muted);
+    }
+
+    /* COPY HINT */
+    .copy-hint {
+      font-size: 12px; color: var(--muted); font-family: 'Lato', sans-serif;
+      font-style: italic; text-align: right; margin-top: 8px;
+    }
+
+    /* PERSONALIZATION TIPS */
+    .tips-block { background: var(--cream); border-radius: 10px; padding: 20px 24px; border-left: 3px solid var(--gold); }
+    .tips-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .tips-block ul { padding-left: 18px; }
+    .tips-block li { font-size: 14px; color: var(--muted); margin-bottom: 8px; line-height: 1.6; }
+    .tips-block li strong { color: var(--earth); }
+
+    /* FOLLOW-UP EMAIL */
+    .followup-card {
+      background: white; border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+      margin-bottom: 48px; overflow: hidden;
+      border: 2px dashed var(--sand);
+    }
+    .followup-header {
+      background: var(--sage); padding: 20px 28px; color: white;
+    }
+    .followup-header h2 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; }
+    .followup-header p { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+    .followup-body { padding: 28px; }
+
+    /* STRATEGY NOTES */
+    .strategy-card {
+      background: white; border-radius: 12px; padding: 32px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+      margin-bottom: 40px;
+    }
+    .strategy-card h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--deep); margin-bottom: 20px; }
+    .strategy-card h3 { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--earth); margin: 24px 0 10px; }
+    .strategy-card p { font-size: 15px; color: var(--muted); margin-bottom: 12px; line-height: 1.7; }
+    .strategy-card ol, .strategy-card ul { padding-left: 20px; }
+    .strategy-card li { font-size: 15px; color: var(--muted); margin-bottom: 8px; line-height: 1.7; }
+    .strategy-card li strong { color: var(--earth); }
+
+    /* TRACKER NOTE */
+    .tracker-box {
+      background: linear-gradient(135deg, var(--deep) 0%, var(--earth) 100%);
+      border-radius: 12px; padding: 28px 32px; color: white; margin-bottom: 40px;
+    }
+    .tracker-box h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold); margin-bottom: 12px; }
+    .tracker-box p { font-size: 14px; opacity: 0.85; margin-bottom: 8px; }
+    .tracker-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .tracker-col { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: rgba(255,255,255,0.85); }
+    .tracker-col strong { color: var(--gold); display: block; margin-bottom: 4px; }
+
+    footer { background: var(--deep); color: rgba(255,255,255,0.6); padding: 28px 24px; text-align: center; font-size: 13px; }
+
+    @media (max-width: 640px) {
+      .email-card-body { padding: 20px; }
+      .email-text { padding: 20px; font-size: 14px; }
+      .tracker-cols { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .email-card { box-shadow: none; page-break-inside: avoid; border: 1px solid var(--sand); }
+      .email-card-header { background: var(--earth) !important; -webkit-print-color-adjust: exact; }
+      .page-header { background: var(--earth) !important; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <div class="eyebrow">Emboldened Women Rise — Internal Document</div>
+    <h1>Outreach Email Templates</h1>
+    <div class="meta">Doris Vargas, MA, LPC · Referral Network Outreach · Personalize before sending</div>
+    <div class="badge">🔒 Internal — Copy &amp; Personalize</div>
+  </div>
+
+  <div class="main-content">
+
+    <!-- TOC -->
+    <div class="toc">
+      <h2>📋 Templates in This Document</h2>
+      <ol>
+        <li><a href="#email-1">Email 1: Therapist-to-Therapist Referral Request</a> <span class="toc-sub">— Psychology Today therapists, TherapyDen, Boulder/Denver integrative therapists</span></li>
+        <li><a href="#email-2">Email 2: Plant Medicine Retreat Center Partnership Pitch</a> <span class="toc-sub">— Ayahuasca &amp; psilocybin retreat centers, Colorado Natural Medicine facilitators</span></li>
+        <li><a href="#email-3">Email 3: Recovery Program Introduction</a> <span class="toc-sub">— AIM Health, Flatirons Recovery, InnerBalance, Healing Pines, sober living facilities</span></li>
+        <li><a href="#followup">General Follow-Up Email</a> <span class="toc-sub">— Use after 10–14 days with no response</span></li>
+        <li><a href="#strategy">Strategy Notes &amp; Tracking</a></li>
+      </ol>
+    </div>
+
+    <!-- EMAIL 1 -->
+    <div class="email-card" id="email-1">
+      <div class="email-card-header">
+        <div class="email-card-num">Template 01 of 03</div>
+        <h2>Therapist-to-Therapist Referral Request</h2>
+        <div class="email-use-for">
+          <strong>Use for:</strong> Psychology Today therapists · TherapyDen providers · Boulder/Denver-area integrative therapists · Boulder Healing Hub · Mandala Clinic · Somaraja · Innate Healing Center
+        </div>
+      </div>
+      <div class="email-card-body">
+
+        <div class="subject-block">
+          <div class="subject-block-label">✉️ Subject Line Options (click to select)</div>
+          <div class="subject-options">
+            <div class="subject-line">Fellow LPC seeking referral connection — shamanic healing for clients who need more</div>
+            <div class="subject-line">Referral partnership inquiry — shamanic healing + psychotherapy, Nederland CO</div>
+            <div class="subject-line">Connecting as colleagues — transpersonal + shamanic support for your clients</div>
+            <div class="subject-line">Referral partnership — shamanic healing for clients seeking a deeper path</div>
+          </div>
+        </div>
+
+        <div class="email-body-block">
+          <div class="email-body-label">📄 Email Body — Click inside to select all</div>
+          <div class="email-text">Subject: Referral partnership — shamanic healing for clients seeking a deeper path
+
+Hi [Name],
+
+I came across your work on [Psychology Today / TherapyDen / your website] and was genuinely moved by your approach to [specific thing they do — transpersonal therapy / spiritual emergence / psychedelic integration / trauma work]. It's clear you're holding real space for people.
+
+I'm reaching out to explore a potential referral relationship.
+
+My name is Doris Vargas. I'm a licensed psychotherapist (LPC) and shamanic healer based in Nederland, Colorado. I've also trained as a folk herbalist, and my work weaves together ancestral healing traditions with clinical psychotherapy. I work entirely by phone, which means I can support clients across the country — and internationally.
+
+In my experience, there's a subset of therapy clients who are seeking something beyond what talk therapy or even body-based work can reach. They've had a spiritual experience — sometimes through plant medicine, sometimes through grief or illness — that opened them to something they don't have language for yet. They need someone who can hold the spiritual dimension alongside the clinical one.
+
+That's my niche. I work with:
+- Post-plant medicine integration (ayahuasca, psilocybin, other medicines)
+- Soul loss, soul retrieval, and ancestral healing
+- Spiritual emergence and spiritual crisis
+- Deep grief, chronic illness, and life transitions
+- Clients who have tried traditional therapy and feel like something is still missing
+
+I'm bilingual (English/Spanish), which means I can also serve your Spanish-speaking clients who often struggle to find culturally resonant healing support.
+
+I'm not looking to take clients from you — I'm hoping we can build a genuine two-way referral relationship. When I have clients who need solid clinical grounding or work I'm not equipped to offer, I'm actively looking for trusted therapists to refer to.
+
+Would you be open to a brief 20-minute call to introduce ourselves? I'd love to learn more about your work and explore whether there's a fit.
+
+Thank you for everything you bring to this field.
+
+Warmly,
+<div class="signature">Doris Vargas, LPC
+Shamanic Healer | Folk Herbalist | Licensed Psychotherapist
+Nederland, Colorado
+[Phone] | [Email] | [Website]
+Sessions available by phone | English &amp; Spanish</div></div>
+          <div class="copy-hint">💡 Click inside the email body to select text for copying</div>
+        </div>
+
+        <div class="tips-block">
+          <div class="tips-label">💡 Personalization Tips</div>
+          <ul>
+            <li>Mention <strong>one specific thing</strong> from their profile (e.g., "Your focus on spiritual emergence particularly resonated...")</li>
+            <li>If they mention <strong>psilocybin or plant medicine</strong> in their bio, lead with integration work</li>
+            <li>If they're <strong>BIPOC themselves or serve BIPOC communities</strong>, mention Doris's South American roots and ancestral healing lineage</li>
+            <li>Keep it <strong>under 350 words</strong> — therapists are busy</li>
+          </ul>
+        </div>
+
+      </div>
+    </div><!-- /email-1 -->
+
+    <!-- EMAIL 2 -->
+    <div class="email-card" id="email-2">
+      <div class="email-card-header">
+        <div class="email-card-num">Template 02 of 03</div>
+        <h2>Plant Medicine Retreat Center Partnership Pitch</h2>
+        <div class="email-use-for">
+          <strong>Use for:</strong> Ayahuasca retreat centers · Psilocybin healing centers · Colorado Natural Medicine facilitators · Nimea Kaya · Soltara · Gaian Rhythm · Pachamama Sanctuary · Sacred Return · Intertwining Medicines
+        </div>
+      </div>
+      <div class="email-card-body">
+
+        <div class="subject-block">
+          <div class="subject-block-label">✉️ Subject Line Options</div>
+          <div class="subject-options">
+            <div class="subject-line">Integration partnership inquiry — licensed psychotherapist + shamanic healer for your alumni</div>
+            <div class="subject-line">Post-retreat support for your guests — referral partnership from a shamanic therapist in CO</div>
+            <div class="subject-line">Aftercare integration referral — we can support your alumni's continuing journey</div>
+            <div class="subject-line">Integration referral partnership for your retreat alumni</div>
+          </div>
+        </div>
+
+        <div class="email-body-block">
+          <div class="email-body-label">📄 Email Body</div>
+          <div class="email-text">Subject: Integration referral partnership for your retreat alumni
+
+Dear [Name / Retreat Team],
+
+I've been following [Center Name]'s work for [some time / since I heard about you through X], and I deeply respect the container you hold for your guests. The care you bring to [preparation and integration / ceremonial process / post-retreat support] is evident in everything you share.
+
+I'm writing to propose a referral partnership.
+
+My name is Doris Vargas. I'm a licensed psychotherapist (LPC), shamanic healer, and folk herbalist based in Nederland, Colorado, working by phone with clients worldwide. I've spent years at the intersection of ancestral healing traditions and modern clinical practice — which means I can hold both the mystical dimensions of plant medicine work AND the clinical ground that makes integration lasting.
+
+I specialize in plant medicine integration and aftercare. I understand what it feels like when clients return from ceremony changed — and the challenge of integrating those experiences into everyday life. Shamanic healing is one of the most powerful tools for this: it addresses energetic dimensions that psychotherapy alone often can't reach.
+
+Here's what I offer your alumni:
+- <strong>Phone-based sessions</strong> (accessible from anywhere — your guests can work with me from home)
+- <strong>Shamanic healing</strong> — soul retrieval, extraction work, ancestral healing
+- <strong>Psychotherapy</strong> — trauma-informed, licensed clinical support for difficult integration
+- <strong>Plant medicine integration</strong> — structured support for processing and embodying ceremony experiences
+- <strong>Bilingual English/Spanish</strong> — I can serve your Spanish-speaking guests without them losing cultural and linguistic resonance
+- <strong>Herbalism support</strong> — plant-based aftercare recommendations
+
+Many retreat alumni need support that goes beyond what your in-house integration sessions can provide — especially months after they return home, when the glow has faded and the hard work of embodying change begins. I'm proposing to be that trusted referral for [Center Name] alumni who need ongoing shamanic and therapeutic support.
+
+In return, I'm happy to refer clients back to you when I have someone who's ready for a ceremonial experience.
+
+Would you be open to a brief call to explore this partnership? I'm genuinely interested in your work and would love to learn more about who your guests are and what support they most need after leaving [Center Name].
+
+With respect and gratitude for the work you're doing,
+
+<div class="signature">Doris Vargas, LPC
+Shamanic Healer | Licensed Psychotherapist | Folk Herbalist
+Nederland, Colorado
+[Phone] | [Email] | [Website]
+Remote sessions by phone | English &amp; Spanish | Worldwide clients</div></div>
+          <div class="copy-hint">💡 Click inside the email body to select text for copying</div>
+        </div>
+
+        <div class="tips-block">
+          <div class="tips-label">💡 Personalization Tips by Center Type</div>
+          <ul>
+            <li><strong>Colorado psilocybin centers (Odyssey, Somacology, Sacred Return):</strong> Mention Colorado's Natural Medicine program and Doris's deep familiarity with the local landscape of legal plant medicine work.</li>
+            <li><strong>Nimea Kaya or Intertwining Medicines (Peru):</strong> Note their explicit offer to provide integration referrals: "I noticed on your website that you recommend additional integration therapists for returning guests — I'd love to be considered for that list."</li>
+            <li><strong>Soltara:</strong> Mention Nectara (their platform) and that Doris is listed there (once she is). Get on Nectara first.</li>
+            <li><strong>Gaian Rhythm or Pachamama Sanctuary:</strong> Emphasize availability to US-based alumni after they return from retreat.</li>
+            <li>Keep the email <strong>warm but professional</strong> — these centers care about protecting their guests. Credentials matter.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div><!-- /email-2 -->
+
+    <!-- EMAIL 3 -->
+    <div class="email-card" id="email-3">
+      <div class="email-card-header">
+        <div class="email-card-num">Template 03 of 03</div>
+        <h2>Recovery Program Introduction</h2>
+        <div class="email-use-for">
+          <strong>Use for:</strong> AIM Health / Boulder Integrated Health · Flatirons Recovery · InnerBalance Health Center · Healing Pines Recovery · Acqua Recovery Boulder · sober living facilities
+        </div>
+      </div>
+      <div class="email-card-body">
+
+        <div class="subject-block">
+          <div class="subject-block-label">✉️ Subject Line Options</div>
+          <div class="subject-options">
+            <div class="subject-line">Complementary spiritual aftercare for your clients — licensed shamanic therapist</div>
+            <div class="subject-line">Introducing a holistic aftercare resource for your program graduates</div>
+            <div class="subject-line">Referral introduction — spiritual healing support for clients in recovery</div>
+            <div class="subject-line">Holistic spiritual aftercare for your clients — referral introduction</div>
+          </div>
+        </div>
+
+        <div class="email-body-block">
+          <div class="email-body-label">📄 Email Body</div>
+          <div class="email-text">Subject: Holistic spiritual aftercare for your clients — referral introduction
+
+Dear [Clinical Director / Team at Center Name],
+
+I'm reaching out to introduce myself as a community resource and to explore whether a referral relationship might benefit your clients.
+
+My name is Doris Vargas. I'm a licensed psychotherapist (LPC) and shamanic healer based in Nederland, Colorado. I work by phone with clients across the country. I'd like to introduce myself as a trusted resource for clients who are further along in their recovery and seeking spiritual grounding and depth healing.
+
+<strong>What I offer that's different:</strong>
+
+Many people in recovery arrive at a point where the clinical and community work has stabilized their life — but there's still something missing. They describe it as a "hole" or a disconnection from something deeper. Traditional therapy often isn't equipped to address what's essentially a spiritual wound: loss of soul, disconnected purpose, inherited trauma patterns, or a hunger for meaning that no amount of sober time or talk therapy can fill.
+
+Shamanic healing has served this population for thousands of years. And as a licensed psychotherapist, I can provide this work within an ethical, clinically grounded container.
+
+<strong>Specifically, I work with:</strong>
+- Clients in late-stage recovery seeking spiritual depth and renewed purpose
+- Individuals with trauma histories that aren't fully resolving through standard approaches
+- People exploring the intersection of sobriety and spirituality
+- Clients who've had spiritual experiences (during or before recovery) and need support integrating them
+- Spanish-speaking clients who struggle to find culturally resonant support
+
+I'm not a substitute for clinical treatment — I'm a complement to it. I'm most valuable for clients who have completed or are maintaining their recovery program and want to go deeper.
+
+<strong>What I'm asking:</strong>
+
+I'd love to be added to your resource list or referral network for clients who might benefit from this kind of support. I'm also happy to meet with your clinical team to introduce my work more fully, or to offer a free educational lunch-and-learn about shamanic healing for your staff.
+
+I take ethics seriously. I'm licensed, insured, and bound by professional standards of care. I'm happy to provide any documentation your program requires.
+
+Would a brief call or meeting make sense?
+
+Thank you for the important work you do. The people you serve are changing their lives every day.
+
+Warmly,
+
+<div class="signature">Doris Vargas, LPC
+Shamanic Healer | Licensed Psychotherapist | Folk Herbalist
+Nederland, Colorado
+[Phone] | [Email] | [Website]
+Phone sessions | English &amp; Spanish</div></div>
+          <div class="copy-hint">💡 Click inside the email body to select text for copying</div>
+        </div>
+
+        <div class="tips-block">
+          <div class="tips-label">💡 Personalization Tips by Program Type</div>
+          <ul>
+            <li><strong>AIM Health / Boulder Integrated Health:</strong> Mention their equine/yoga/acupuncture program — Doris is in good company with their holistic model.</li>
+            <li><strong>Healing Pines Recovery (men's program):</strong> Emphasize shamanic healing traditions as traditionally masculine spiritual practice — warrior healing, lineage work, reconnecting to purpose.</li>
+            <li><strong>InnerBalance Health Center:</strong> They emphasize "mind, body, spirit, emotions and environment" — mirror that language back to them exactly.</li>
+            <li><strong>Flatirons Recovery:</strong> Use their "Resources For Therapists" page to reach their clinical team professionally.</li>
+            <li>If you know any <strong>specific staff members</strong>, reference them by name.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div><!-- /email-3 -->
+
+    <!-- FOLLOW-UP -->
+    <div class="followup-card" id="followup">
+      <div class="followup-header">
+        <h2>📬 General Follow-Up Email</h2>
+        <p>Send after 10–14 days with no response. Keep it short.</p>
+      </div>
+      <div class="followup-body">
+
+        <div class="subject-block" style="margin-bottom:20px;">
+          <div class="subject-block-label">✉️ Subject Line</div>
+          <div class="subject-options">
+            <div class="subject-line">Following up — [paste original subject line here]</div>
+          </div>
+        </div>
+
+        <div class="email-text" style="font-size:14px;">Subject: Following up — [Original subject line]
+
+Hi [Name],
+
+Just a gentle follow-up to my email from [X days ago]. I know inboxes get crowded.
+
+I'm Doris Vargas — licensed psychotherapist and shamanic healer in Nederland, CO, working by phone with clients nationwide. I was reaching out to explore a referral relationship.
+
+If you have 15 minutes for a call in the next few weeks, I'd love it. If it's not the right fit, no worries at all — I just wanted to make sure my note got through.
+
+Thank you either way.
+
+Warmly,
+<div class="signature">Doris
+[Phone] | [Email]</div></div>
+        <div class="copy-hint">💡 Keep follow-ups under 100 words. Short is respectful.</div>
+
+      </div>
+    </div><!-- /followup -->
+
+    <!-- STRATEGY NOTES -->
+    <div class="strategy-card" id="strategy">
+      <div class="section-label">Internal Reference</div>
+      <h2>Strategy Notes — What Makes These Emails Work</h2>
+
+      <h3>Why These Work</h3>
+      <ol>
+        <li><strong>Lead with respect for their work</strong> — these providers are protective of their clients and get many outreach emails. Starting with genuine appreciation opens the door.</li>
+        <li><strong>Credentials first, shamanic second</strong> — "Licensed psychotherapist" immediately establishes safety and professionalism. Then the shamanic context becomes an asset, not a concern.</li>
+        <li><strong>Phone accessibility is a major selling point</strong> — say it clearly. Many of their clients can't travel; a trusted phone-based resource is genuinely valuable.</li>
+        <li><strong>Spanish fluency is rare</strong> — mention it. This resonates especially with Colorado-based programs serving Latino communities.</li>
+        <li><strong>Two-way referrals</strong> — always offer reciprocity. This makes it a partnership, not just a solicitation.</li>
+        <li><strong>Keep it short</strong> — under 400 words for cold outreach. Under 250 for follow-ups. Busy practitioners don't read long emails.</li>
+      </ol>
+
+      <h3>Length Guidelines</h3>
+      <ul>
+        <li>Cold outreach: <strong>under 400 words</strong></li>
+        <li>Follow-up: <strong>under 100 words</strong></li>
+        <li>Workshop/event pitch to yoga studios: <strong>under 250 words</strong> (shorter, more casual tone)</li>
+      </ul>
+
+      <h3>Goal</h3>
+      <p>5–10 active referral relationships in the first 6 months is enough to fill a 16-client/week practice when combined with directory listings.</p>
+    </div>
+
+    <!-- TRACKER -->
+    <div class="tracker-box">
+      <h3>📊 Track All Outreach</h3>
+      <p>Use a simple spreadsheet. Track every contact and follow-up date.</p>
+      <div class="tracker-cols">
+        <div class="tracker-col"><strong>Column 1</strong>Provider name + organization</div>
+        <div class="tracker-col"><strong>Column 2</strong>Date contacted + method (email/phone)</div>
+        <div class="tracker-col"><strong>Column 3</strong>Response (Y/N/partial)</div>
+        <div class="tracker-col"><strong>Column 4</strong>Follow-up date</div>
+        <div class="tracker-col"><strong>Column 5</strong>Referral relationship status</div>
+        <div class="tracker-col"><strong>Column 6</strong>Notes / next action</div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+
+  <footer>
+    <strong style="color:var(--gold)">Emboldened Women Rise</strong> — Doris Vargas, MA, LPC · Internal Document · Personalize before sending · April 2026
+  </footer>
+
+</body>
+</html>

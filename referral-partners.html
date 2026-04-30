@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Referral Partner Directory — Doris Vargas | Emboldened Women Rise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --earth: #5d3a1a;
+      --terra: #a0522d;
+      --gold: #c2a36b;
+      --sand: #dcc9a3;
+      --cream: #faf6f0;
+      --deep: #2d1810;
+      --sage: #6b7c5e;
+      --ink: #1e2825;
+      --muted: #5a5a5a;
+      /* category colors */
+      --cat-therapy: #5d6b8a;
+      --cat-plant: #4a7c59;
+      --cat-recovery: #8a6a3a;
+      --cat-yoga: #7a5a8a;
+    }
+
+    body { font-family: 'Lato', sans-serif; color: var(--ink); background: var(--cream); line-height: 1.7; }
+
+    .page-header {
+      background: linear-gradient(135deg, var(--deep) 0%, var(--earth) 40%, var(--terra) 100%);
+      color: white; padding: 48px 24px 40px; text-align: center;
+    }
+    .page-header .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .page-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 4vw, 36px); font-weight: 700; margin-bottom: 12px; }
+    .page-header .meta { font-size: 14px; opacity: 0.75; }
+    .page-header .badge { display: inline-block; margin-top: 16px; padding: 6px 16px; background: rgba(194,163,107,0.2); border: 1px solid var(--gold); border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); }
+
+    .main-content { padding: 48px 24px 80px; max-width: 1060px; margin: 0 auto; }
+
+    /* LEGEND */
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px;
+      background: white; padding: 20px 24px; border-radius: 10px;
+      border: 1px solid var(--sand); box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 50%; }
+    .dot-therapy { background: var(--cat-therapy); }
+    .dot-plant { background: var(--cat-plant); }
+    .dot-recovery { background: var(--cat-recovery); }
+    .dot-yoga { background: var(--cat-yoga); }
+
+    /* PRIORITY MATRIX */
+    .matrix-box {
+      background: white; border-radius: 12px; padding: 32px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06); margin-bottom: 48px;
+      border: 2px solid var(--gold);
+    }
+    .matrix-box h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--deep); margin-bottom: 20px; }
+    .matrix-table { width: 100%; border-collapse: collapse; }
+    .matrix-table th { background: var(--earth); color: white; padding: 12px 16px; text-align: left; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+    .matrix-table td { padding: 11px 16px; border-bottom: 1px solid var(--sand); font-size: 14px; vertical-align: middle; }
+    .matrix-table tr:last-child td { border-bottom: none; }
+    .matrix-table tr:nth-child(even) td { background: var(--cream); }
+    .priority-high { display: inline-block; padding: 3px 10px; background: #ffeee8; color: #c0392b; border-radius: 10px; font-size: 12px; font-weight: 700; }
+    .priority-med { display: inline-block; padding: 3px 10px; background: #fff9e6; color: #d4a017; border-radius: 10px; font-size: 12px; font-weight: 700; }
+    .priority-low { display: inline-block; padding: 3px 10px; background: #e8f5e9; color: #2e7d32; border-radius: 10px; font-size: 12px; font-weight: 700; }
+    .cat-badge { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; color: white; }
+    .cat-therapy-b { background: var(--cat-therapy); }
+    .cat-plant-b { background: var(--cat-plant); }
+    .cat-recovery-b { background: var(--cat-recovery); }
+    .cat-yoga-b { background: var(--cat-yoga); }
+
+    /* SECTION DIVIDER */
+    .section-divider { display: flex; align-items: center; gap: 16px; margin: 48px 0 24px; }
+    .section-divider-line { flex: 1; height: 1px; background: var(--sand); }
+    .section-divider-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--terra); white-space: nowrap; padding: 6px 16px; border-radius: 20px; }
+    .section-divider-label.therapy { color: var(--cat-therapy); border: 1px solid var(--cat-therapy); }
+    .section-divider-label.plant { color: var(--cat-plant); border: 1px solid var(--cat-plant); }
+    .section-divider-label.recovery { color: var(--cat-recovery); border: 1px solid var(--cat-recovery); }
+    .section-divider-label.yoga { color: var(--cat-yoga); border: 1px solid var(--cat-yoga); }
+
+    /* PARTNER CARDS */
+    .partners-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 16px; }
+    .partner-card {
+      background: white; border-radius: 12px; padding: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      border: 1px solid var(--sand);
+      display: flex; flex-direction: column; gap: 10px;
+      position: relative; overflow: hidden;
+    }
+    .partner-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%;
+    }
+    .partner-card.therapy::before { background: var(--cat-therapy); }
+    .partner-card.plant::before { background: var(--cat-plant); }
+    .partner-card.recovery::before { background: var(--cat-recovery); }
+    .partner-card.yoga::before { background: var(--cat-yoga); }
+    .partner-card.high-priority { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+
+    .partner-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .partner-id { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .partner-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; color: var(--deep); margin: 4px 0; }
+    .partner-location { font-size: 12px; color: var(--muted); }
+    .partner-url a { font-size: 13px; color: var(--terra); text-decoration: none; }
+    .partner-url a:hover { text-decoration: underline; }
+
+    .info-row { display: flex; gap: 8px; }
+    .info-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); min-width: 72px; padding-top: 2px; }
+    .info-value { font-size: 14px; color: var(--ink); flex: 1; }
+
+    .why-refer { background: var(--cream); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .why-refer strong { color: var(--earth); }
+
+    .outreach-approach { font-size: 13px; color: var(--ink); line-height: 1.6; padding: 10px 14px; background: #f8f5f1; border-radius: 8px; border-left: 3px solid var(--gold); }
+    .outreach-approach strong { color: var(--deep); }
+
+    footer { background: var(--deep); color: rgba(255,255,255,0.6); padding: 28px 24px; text-align: center; font-size: 13px; }
+
+    @media (max-width: 700px) {
+      .partners-grid { grid-template-columns: 1fr; }
+      .matrix-table { font-size: 12px; }
+      .matrix-table th, .matrix-table td { padding: 8px 10px; }
+    }
+
+    @media print {
+      .partner-card { box-shadow: none; page-break-inside: avoid; }
+      .page-header { background: var(--earth) !important; -webkit-print-color-adjust: exact; }
+      .partner-card::before { -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <div class="eyebrow">Emboldened Women Rise — Internal Reference</div>
+    <h1>Referral Partner Directory</h1>
+    <div class="meta">Doris Vargas, MA, LPC · Nederland, CO · Goal: 5–10 active referral relationships in 6 months · April 2026</div>
+    <div class="badge">🔒 Internal Reference Document</div>
+  </div>
+
+  <div class="main-content">
+
+    <!-- LEGEND -->
+    <div class="legend">
+      <strong style="font-size:13px; color:var(--muted); margin-right:4px;">Category Key:</strong>
+      <div class="legend-item"><div class="legend-dot dot-therapy"></div> Therapists &amp; Clinics</div>
+      <div class="legend-item"><div class="legend-dot dot-plant"></div> Plant Medicine / Psychedelic</div>
+      <div class="legend-item"><div class="legend-dot dot-recovery"></div> Recovery Programs</div>
+      <div class="legend-item"><div class="legend-dot dot-yoga"></div> Yoga &amp; Wellness Centers</div>
+    </div>
+
+    <!-- PRIORITY MATRIX -->
+    <div class="matrix-box">
+      <h2>📊 Referral Partner Priority Matrix</h2>
+      <table class="matrix-table">
+        <thead>
+          <tr><th>Partner</th><th>Category</th><th>Priority</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nimea Kaya (Peru)</strong></td>
+            <td><span class="cat-badge cat-plant-b">Plant Medicine</span></td>
+            <td><span class="priority-high">🔴 HIGH</span></td>
+            <td>Email integration team directly</td>
+          </tr>
+          <tr>
+            <td><strong>Karma Yoga Center (Denver)</strong></td>
+            <td><span class="cat-badge cat-yoga-b">Yoga/Wellness</span></td>
+            <td><span class="priority-high">🔴 HIGH</span></td>
+            <td>Propose workshop to Katrina &amp; Michael</td>
+          </tr>
+          <tr>
+            <td><strong>Soltara (Costa Rica)</strong></td>
+            <td><span class="cat-badge cat-plant-b">Plant Medicine</span></td>
+            <td><span class="priority-high">🔴 HIGH</span></td>
+            <td>Get on Nectara first, then email</td>
+          </tr>
+          <tr>
+            <td><strong>Wholeness Center (Fort Collins)</strong></td>
+            <td><span class="cat-badge cat-recovery-b">Recovery + Plant Med</span></td>
+            <td><span class="priority-high">🔴 HIGH</span></td>
+            <td>Email integration team</td>
+          </tr>
+          <tr>
+            <td><strong>AIM Health Boulder</strong></td>
+            <td><span class="cat-badge cat-recovery-b">Recovery</span></td>
+            <td><span class="priority-high">🔴 HIGH</span></td>
+            <td>Call (720-739-3332) + email</td>
+          </tr>
+          <tr>
+            <td><strong>Boulder Healing Hub</strong></td>
+            <td><span class="cat-badge cat-therapy-b">Therapists</span></td>
+            <td><span class="priority-med">🟡 MED</span></td>
+            <td>Email hub director</td>
+          </tr>
+          <tr>
+            <td><strong>Shoshoni Yoga Retreat</strong></td>
+            <td><span class="cat-badge cat-yoga-b">Yoga/Wellness</span></td>
+            <td><span class="priority-med">🟡 MED</span></td>
+            <td>Visit in person (near Nederland)</td>
+          </tr>
+          <tr>
+            <td><strong>Innate Healing Center</strong></td>
+            <td><span class="cat-badge cat-therapy-b">Therapists</span></td>
+            <td><span class="priority-med">🟡 MED</span></td>
+            <td>Email</td>
+          </tr>
+          <tr>
+            <td><strong>Flatirons Recovery</strong></td>
+            <td><span class="cat-badge cat-recovery-b">Recovery</span></td>
+            <td><span class="priority-med">🟡 MED</span></td>
+            <td>Use therapist resources page</td>
+          </tr>
+          <tr>
+            <td><strong>Gaian Rhythm</strong></td>
+            <td><span class="cat-badge cat-plant-b">Plant Medicine</span></td>
+            <td><span class="priority-med">🟡 MED</span></td>
+            <td>Email</td>
+          </tr>
+          <tr>
+            <td><strong>TherapyDen Boulder Therapists</strong></td>
+            <td><span class="cat-badge cat-therapy-b">Therapists</span></td>
+            <td><span class="priority-med">🟡 MED</span></td>
+            <td>Personalized emails ×10–15</td>
+          </tr>
+          <tr>
+            <td><strong>Osho Leela (Boulder)</strong></td>
+            <td><span class="cat-badge cat-yoga-b">Yoga/Wellness</span></td>
+            <td><span class="priority-low">🟢 LOW</span></td>
+            <td>Attend + connect in person</td>
+          </tr>
+          <tr>
+            <td><strong>Acqua Recovery Boulder</strong></td>
+            <td><span class="cat-badge cat-recovery-b">Recovery</span></td>
+            <td><span class="priority-low">🟢 LOW</span></td>
+            <td>Email admissions</td>
+          </tr>
+          <tr>
+            <td><strong>Intertwining Medicines</strong></td>
+            <td><span class="cat-badge cat-plant-b">Plant Medicine</span></td>
+            <td><span class="priority-low">🟢 LOW</span></td>
+            <td>Email</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CATEGORY A: THERAPISTS -->
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label therapy">Category A — Therapists &amp; Clinics</div>
+      <div class="section-divider-line"></div>
+    </div>
+
+    <div class="partners-grid">
+
+      <div class="partner-card therapy high-priority">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">A1</div>
+            <div class="partner-name">Boulder Healing Hub</div>
+            <div class="partner-location">📍 Boulder, CO</div>
+          </div>
+          <span class="priority-med">🟡 MED</span>
+        </div>
+        <div class="partner-url"><a href="https://www.boulderhealinghub.com" target="_blank">boulderhealinghub.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Multi-practitioner wellness hub — energy healers, yoga, neurofeedback, spiritual counseling, psychedelic support coaching</span></div>
+        <div class="info-row"><span class="info-label">Key people:</span><span class="info-value">David Darling (Shamanic Healer + Psychedelic Support), Taylor Bratches (Energy Worker + Psychospiritual Coach)</span></div>
+        <div class="why-refer">Hub practitioners refer between each other; Doris's phone-based shamanic healing fills a remote gap. David Darling does shamanic work but may have overflow or out-of-state referrals.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Warm email to hub director. Mention complementary services for remote clients. Offer to connect with David Darling as colleague-to-colleague.</div>
+      </div>
+
+      <div class="partner-card therapy">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">A2</div>
+            <div class="partner-name">Mandala Integrative Medicine Clinic</div>
+            <div class="partner-location">📍 Boulder, CO</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://bouldermandala.com" target="_blank">bouldermandala.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Acupuncture, Chinese herbology, massage, energy medicine, nutritional therapy, psychotherapy — integral mind/body/heart/soul approach</span></div>
+        <div class="why-refer">Psychotherapy arm emphasizes spiritual/integral approaches. Herbalism overlap — Doris as folk herbalist is a natural complement to their Chinese herbology.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Email their psychotherapy practitioners specifically. Introduce Doris as licensed psychotherapist AND shamanic healer. Emphasize phone accessibility.</div>
+      </div>
+
+      <div class="partner-card therapy high-priority">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">A3</div>
+            <div class="partner-name">Innate Healing Center of Boulder</div>
+            <div class="partner-location">📍 Boulder, CO</div>
+          </div>
+          <span class="priority-med">🟡 MED</span>
+        </div>
+        <div class="partner-url"><a href="https://www.innatehealingcenter.com" target="_blank">innatehealingcenter.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Ketamine-assisted therapy, psilocybin-assisted therapy, somatic psychotherapy — serving "high-achieving" clients</span></div>
+        <div class="why-refer">Post-ketamine and post-psilocybin clients need ongoing integration support — shamanic healing is a natural fit. They likely have waitlists.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Frame Doris as an integration specialist and shamanic healing resource for their post-session clients. Lead with LPC credential, then shamanic background.</div>
+      </div>
+
+      <div class="partner-card therapy">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">A4</div>
+            <div class="partner-name">Somaraja Clinic</div>
+            <div class="partner-location">📍 Boulder, CO (Flagstaff Mountain)</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://www.somaraja.com" target="_blank">somaraja.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Eastern + Western healing; massage/Rolfing, acupuncture, herbal medicine, psychoanalysis, astrology. "Accessible worldwide."</span></div>
+        <div class="why-refer">Holistic ethos directly aligns. Shamanic healing is the missing modality. They specifically mention worldwide services.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Peer-to-peer. Emphasize folk herbalism as common ground. Propose formal referral relationship.</div>
+      </div>
+
+      <div class="partner-card therapy">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">A5</div>
+            <div class="partner-name">Matrix Wellness</div>
+            <div class="partner-location">📍 Boulder, CO</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://www.matrixwellness.com" target="_blank">matrixwellness.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Yoga, Ayurveda, acupuncture, massage, naturopathic medicine</span></div>
+        <div class="why-refer">Ayurveda + yoga clients often seek deeper spiritual healing. Shamanism and Ayurveda share a holistic worldview.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Connect with Ayurveda practitioners specifically. Offer to present at a practitioner gathering.</div>
+      </div>
+
+      <div class="partner-card therapy high-priority">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">A6</div>
+            <div class="partner-name">Wholeness Center</div>
+            <div class="partner-location">📍 Fort Collins, CO</div>
+          </div>
+          <span class="priority-high">🔴 HIGH</span>
+        </div>
+        <div class="partner-url"><a href="https://wholeness.com" target="_blank">wholeness.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Integrative mental health; psilocybin-assisted therapy, ketamine, neurofeedback, psychiatry. Licensed psilocybin healing center.</span></div>
+        <div class="why-refer">Major plant medicine center — post-session integration clients. They'd benefit from a trusted spiritual integration referral for clients who want to go deeper.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Email their integration team. Lead with Doris's LPC + shamanic combination. Propose referral agreement for post-psilocybin clients.</div>
+      </div>
+
+      <div class="partner-card therapy">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">A7–A8</div>
+            <div class="partner-name">TherapyDen + Psychology Today</div>
+            <div class="partner-location">📍 Boulder/Denver Area (via directories)</div>
+          </div>
+          <span class="priority-med">🟡 MED</span>
+        </div>
+        <div class="partner-url"><a href="https://www.therapyden.com/therapists/us/co/boulder" target="_blank">therapyden.com/boulder</a> · <a href="https://www.psychologytoday.com/us/therapists/co/denver?category=spirituality" target="_blank">psychologytoday.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Transpersonal, spiritual emergence, plant medicine integration therapists in Boulder/Denver area</span></div>
+        <div class="why-refer">Therapists who specialize in transpersonal/spiritual approaches but lack shamanic training will naturally encounter clients who need shamanic work. 500+ spirituality therapists in Denver on PT alone.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Identify 10–15 therapists with transpersonal/spiritual specialties. Send personalized emails. Offer two-way referral relationship.</div>
+      </div>
+
+    </div>
+
+    <!-- CATEGORY B: PLANT MEDICINE -->
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label plant">Category B — Plant Medicine / Retreat Centers</div>
+      <div class="section-divider-line"></div>
+    </div>
+
+    <p style="font-size:14px; color:var(--muted); margin-bottom:24px; max-width:700px;">These centers need reliable aftercare and integration partners. Doris's unique combination of shamanic lineage + licensed psychotherapist makes her exceptionally qualified to hold integration space for their alumni.</p>
+
+    <div class="partners-grid">
+
+      <div class="partner-card plant">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">B1 — Colorado</div>
+            <div class="partner-name">Odyssey</div>
+            <div class="partner-location">📍 Denver, CO</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://www.odysseypbc.com" target="_blank">odysseypbc.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Private psilocybin retreats under Colorado's Natural Medicine program. 2+ integration sessions post-retreat.</span></div>
+        <div class="why-refer">Already provide integration sessions but offer referrals to additional therapists. Doris's shamanic context for psilocybin work is distinctive.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Frame as integration specialist with shamanic lineage — uniquely suited for clients whose psilocybin experience opened spiritual/mystical dimensions.</div>
+      </div>
+
+      <div class="partner-card plant">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">B2 — Colorado</div>
+            <div class="partner-name">Somacology</div>
+            <div class="partner-location">📍 Denver, CO</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://psychedelicsomaticpsychotherapy.com" target="_blank">psychedelicsomaticpsychotherapy.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Trauma-informed psilocybin therapy, Colorado Natural Medicine licensed facilitator</span></div>
+        <div class="why-refer">Post-session clients needing spiritual integration support. Both licensed — colleague-to-colleague dynamic.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Colleague-to-colleague. Propose formal integration referral relationship.</div>
+      </div>
+
+      <div class="partner-card plant">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">B3 — Colorado</div>
+            <div class="partner-name">Sacred Symbiosis</div>
+            <div class="partner-location">📍 Wet Mountains, CO</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://sacredsymbiosis.net" target="_blank">sacredsymbiosis.net</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Legal psilocybin, men's healing work, 5-acre healing sanctuary</span></div>
+        <div class="why-refer">Clients often go deep spiritually during sessions. Shamanic integration is a natural follow-up.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Email introduction. Mention shared Colorado location. Propose integration referral arrangement.</div>
+      </div>
+
+      <div class="partner-card plant">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">B4–B5 — Colorado</div>
+            <div class="partner-name">Sacred Return + Reclamation Journeys</div>
+            <div class="partner-location">📍 Colorado</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://psilocybinretreatscolorado.com" target="_blank">psilocybinretreatscolorado.com</a> · <a href="https://www.reclamationjourneys.com" target="_blank">reclamationjourneys.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Legal psilocybin retreats (1–5 days); integration protocol included but limited. Small operations.</span></div>
+        <div class="why-refer">Post-retreat integration calls are limited; they'd welcome referrals to ongoing support. Reclamation Journeys has no dedicated integration team.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Offer to be a recommended integration partner for alumni. For Reclamation — emphasize bilingual capability for Spanish-speaking clients.</div>
+      </div>
+
+      <div class="partner-card plant">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">B6 — Colorado</div>
+            <div class="partner-name">Colorado Psychedelic / Embodied Psychedelia</div>
+            <div class="partner-location">📍 Boulder, CO</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://coloradopsychedelic.com" target="_blank">coloradopsychedelic.com</a> · <a href="https://www.embodiedpsychedelia.com" target="_blank">embodiedpsychedelia.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Licensed psilocybin facilitators; somatic focus. Facilitate at Boulder/Denver healing centers.</span></div>
+        <div class="why-refer">Clients who need more shamanic-specific support post-session.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Direct peer outreach. Mention Nederland proximity.</div>
+      </div>
+
+      <div class="partner-card plant">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">B7 — National</div>
+            <div class="partner-name">Gaian Rhythm</div>
+            <div class="partner-location">📍 CA / NM / MI (seasonal)</div>
+          </div>
+          <span class="priority-med">🟡 MED</span>
+        </div>
+        <div class="partner-url"><a href="https://www.gaianrhythm.com" target="_blank">gaianrhythm.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Ayahuasca retreats rooted in Shipibo tradition, trauma-informed integration</span></div>
+        <div class="why-refer">Emphasize integration and have an integration specialist but likely have overflow or clients wanting additional shamanic support. US alumni return home needing ongoing care.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Introduce as Shipibo-informed integration partner (if applicable to Doris's lineage). Emphasize phone-based accessibility for their nationwide alumni.</div>
+      </div>
+
+      <div class="partner-card plant">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">B8 — National</div>
+            <div class="partner-name">Pachamama Sanctuary</div>
+            <div class="partner-location">📍 Maine, FL, rotating US</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://pachamamasanctuary.org" target="_blank">pachamamasanctuary.org</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Ayahuasca church retreats, community-centered. Large alumni community.</span></div>
+        <div class="why-refer">Large community of alumni who need ongoing spiritual support between retreats. No ongoing integration infrastructure.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Email leadership. Frame Doris as ongoing spiritual support for alumni — trusted shamanic healer for between-ceremony care.</div>
+      </div>
+
+      <div class="partner-card plant high-priority">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">B9 — International ⭐</div>
+            <div class="partner-name">Soltara Healing Center</div>
+            <div class="partner-location">📍 Costa Rica</div>
+          </div>
+          <span class="priority-high">🔴 HIGH</span>
+        </div>
+        <div class="partner-url"><a href="https://soltara.co" target="_blank">soltara.co</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Ayahuasca retreats with Shipibo maestros. Full year of post-retreat support via Nectara platform.</span></div>
+        <div class="why-refer">They maintain a "carefully vetted network of practitioners, coaches, and guides." Getting listed on Nectara (Directory #22) is the pathway here.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> <strong>Get listed on Nectara first.</strong> Then email Soltara's integration team directly proposing to join their vetted referral network.</div>
+      </div>
+
+      <div class="partner-card plant high-priority">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">B10 — International ⭐</div>
+            <div class="partner-name">Nimea Kaya</div>
+            <div class="partner-location">📍 Peru (Pucallpa)</div>
+          </div>
+          <span class="priority-high">🔴 HIGH</span>
+        </div>
+        <div class="partner-url"><a href="https://www.nimeakaya.org" target="_blank">nimeakaya.org</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">7-day ayahuasca retreats with Shipibo maestros. Explicitly states they recommend additional trusted integration therapists/coaches.</span></div>
+        <div class="why-refer">They <em>actively seek</em> post-retreat integration referrals. US-based clients returning home need ongoing support.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> <strong>Direct outreach — high priority.</strong> Email their integration team noting their statement about recommending integration therapists. Introduce Doris as licensed psychotherapist with shamanic training. Offer to be on their US referral list.</div>
+      </div>
+
+      <div class="partner-card plant">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">B11 — International</div>
+            <div class="partner-name">Intertwining Medicines</div>
+            <div class="partner-location">📍 Peru (Amazon + Sacred Valley)</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://www.intertwiningmedicines.com" target="_blank">intertwiningmedicines.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Small-group ayahuasca retreats, trauma-sensitive, Shipibo lineage. 6 integration calls post-retreat.</span></div>
+        <div class="why-refer">Integration calls are time-limited; clients often need more. They have US/international clients returning home.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Introduce as ongoing integration support for their alumni. Emphasize phone accessibility.</div>
+      </div>
+
+    </div>
+
+    <!-- CATEGORY C: RECOVERY -->
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label recovery">Category C — Recovery Programs</div>
+      <div class="section-divider-line"></div>
+    </div>
+
+    <div class="partners-grid">
+
+      <div class="partner-card recovery high-priority">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">C1</div>
+            <div class="partner-name">AIM Health / Boulder Integrated Health</div>
+            <div class="partner-location">📍 Boulder, CO</div>
+          </div>
+          <span class="priority-high">🔴 HIGH</span>
+        </div>
+        <div class="partner-url"><a href="https://aimhealthboulder.com" target="_blank">aimhealthboulder.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Holistic outpatient addiction + mental health; equine therapy, yoga, acupuncture, psychedelic medicine. PHP/IOP/OP programs.</span></div>
+        <div class="info-row"><span class="info-label">Phone:</span><span class="info-value">720-739-3332</span></div>
+        <div class="why-refer">Holistic model explicitly includes shamanic-adjacent modalities. Late-stage recovery clients seeking spiritual grounding are perfect for Doris.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Call + follow up with email. Introduce Doris as licensed psychotherapist with shamanic healing for spiritual aspects of recovery. Ask to be added to referral list.</div>
+      </div>
+
+      <div class="partner-card recovery">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">C2</div>
+            <div class="partner-name">Flatirons Recovery</div>
+            <div class="partner-location">📍 Boulder, CO</div>
+          </div>
+          <span class="priority-med">🟡 MED</span>
+        </div>
+        <div class="partner-url"><a href="https://flatironsrecovery.com" target="_blank">flatironsrecovery.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Holistic addiction therapy with yoga, acupuncture, mindfulness, massage. Outpatient, wide geographic coverage.</span></div>
+        <div class="info-row"><span class="info-label">Phone:</span><span class="info-value">(303) 578-4536</span></div>
+        <div class="why-refer">Explicitly holistic. Clients completing their program often want to continue spiritual development work.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Use their "Resources For Therapists" page pathway. Email clinical director with brief intro and referral request.</div>
+      </div>
+
+      <div class="partner-card recovery">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">C3</div>
+            <div class="partner-name">InnerBalance Health Center</div>
+            <div class="partner-location">📍 Loveland, CO</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://www.innerbalancehealthcenter.com" target="_blank">innerbalancehealthcenter.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">25+ years holistic addiction treatment; biochemical restoration, nutritional counseling, spiritual support</span></div>
+        <div class="why-refer">"Mind, body, spirit, emotions and environment" model explicitly includes spiritual healing. Long-term clients seeking continued spiritual growth.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Phone call to clinical team. Doris's dual identity as therapist + spiritual healer is a rare find.</div>
+      </div>
+
+      <div class="partner-card recovery">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">C4</div>
+            <div class="partner-name">Healing Pines Recovery</div>
+            <div class="partner-location">📍 Elizabeth, CO</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://healingpinesrecovery.com" target="_blank">healingpinesrecovery.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Men's residential addiction treatment. Nature-based, holistic. Yoga therapy, ketamine therapy, mindfulness.</span></div>
+        <div class="info-row"><span class="info-label">Phone:</span><span class="info-value">720-575-2621</span></div>
+        <div class="why-refer">Nature-based spiritual recovery aligns with shamanic worldview. Men in recovery often respond strongly to shamanic work — earth connection, masculine spiritual practices.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Call + email. Frame Doris's work as spiritual aftercare for men leaving residential treatment.</div>
+      </div>
+
+      <div class="partner-card recovery">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">C6</div>
+            <div class="partner-name">Acqua Recovery Boulder</div>
+            <div class="partner-location">📍 Boulder, CO</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://www.treatmentangel.com/boulder-co/acqua-recovery-boulder" target="_blank">treatmentangel.com → acqua</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Outpatient PHP/IOP for addiction + co-occurring disorders. Holistic + evidence-based. Veterans program.</span></div>
+        <div class="why-refer">Veterans and individuals with trauma histories often find shamanic healing profound for trauma resolution alongside sobriety.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Email admissions team. Introduce Doris as spiritual aftercare resource, especially for trauma + addiction.</div>
+      </div>
+
+    </div>
+
+    <!-- CATEGORY D: YOGA / WELLNESS -->
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label yoga">Category D — Yoga Studios &amp; Wellness Centers</div>
+      <div class="section-divider-line"></div>
+    </div>
+
+    <div class="partners-grid">
+
+      <div class="partner-card yoga high-priority">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">D1 ⭐</div>
+            <div class="partner-name">Karma Yoga Center</div>
+            <div class="partner-location">📍 Denver, CO</div>
+          </div>
+          <span class="priority-high">🔴 HIGH</span>
+        </div>
+        <div class="partner-url"><a href="https://www.karmayogacenter.com" target="_blank">karmayogacenter.com</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">"Yoga ~ Community ~ Spirit" — spiritual sanctuary. 200/300hr teacher trainings, spiritual counseling, energy healings. Hosts psilocybin introduction workshops.</span></div>
+        <div class="info-row"><span class="info-label">Key people:</span><span class="info-value">Katrina and Michael (owners)</span></div>
+        <div class="why-refer">Most spiritually aligned yoga community in Denver. Actively hosts psilocybin-related events. Their community is exactly Doris's audience.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> <strong>Propose a workshop.</strong> Offer free or donation-based event (e.g., "Introduction to Shamanic Healing" or "Plant Medicine Integration Q&amp;A"). Leave cards/flyers. Build ongoing relationship with Katrina and Michael.</div>
+      </div>
+
+      <div class="partner-card yoga high-priority">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">D2 ⭐</div>
+            <div class="partner-name">Shoshoni Yoga Retreat</div>
+            <div class="partner-location">📍 Rocky Mountains near Boulder, CO</div>
+          </div>
+          <span class="priority-med">🟡 MED</span>
+        </div>
+        <div class="partner-url"><a href="https://www.shoshoni.org" target="_blank">shoshoni.org</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Residential ashram and spiritual retreat center. Yoga, meditation, teacher trainings. Deep spiritual community.</span></div>
+        <div class="why-refer">Retreat participants are actively on a spiritual path and would deeply resonate with shamanic healing. Located near Nederland.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Visit in person if possible (near Nederland). Propose a workshop or talk. Leave promotional materials in common spaces.</div>
+      </div>
+
+      <div class="partner-card yoga">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">D3</div>
+            <div class="partner-name">Osho Leela Meditation Center</div>
+            <div class="partner-location">📍 Boulder, CO</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url"><a href="https://osholeela.org" target="_blank">osholeela.org</a></div>
+        <div class="info-row"><span class="info-label">What:</span><span class="info-value">Nonprofit meditation center, workshops, online events. $35/month community pass.</span></div>
+        <div class="why-refer">Meditation community members often seek healing modalities that deepen their practice.</div>
+        <div class="outreach-approach"><strong>Outreach:</strong> Attend a few events, then propose a shamanic healing talk/demo for their community.</div>
+      </div>
+
+      <div class="partner-card yoga">
+        <div class="partner-top">
+          <div>
+            <div class="partner-id">D4–D7</div>
+            <div class="partner-name">Additional Yoga Studios</div>
+            <div class="partner-location">📍 Boulder, CO</div>
+          </div>
+          <span class="priority-low">🟢 LOW</span>
+        </div>
+        <div class="partner-url">Multiple Boulder studios</div>
+        <div class="why-refer">Long-term yoga practitioners deepening their spiritual practice. Active Boulder communities.</div>
+        <div class="outreach-approach">
+          <strong>CURA Yoga Center</strong> — curayogacenter.com | Contact Adriana (owner)<br>
+          <strong>Yoga Shala Boulder</strong> — yogashalaboulder.org | Iyengar + insight meditation<br>
+          <strong>Radiance Power Yoga</strong> — radiancepoweryoga.com | Community studio, woman-owned<br>
+          <br>Strategy: Attend a class, connect personally with teachers, leave cards. Offer one intro event.
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /main-content -->
+
+  <footer>
+    <strong style="color:var(--gold)">Emboldened Women Rise</strong> — Doris Vargas, MA, LPC · Internal Reference · April 2026
+  </footer>
+
+</body>
+</html>

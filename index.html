@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remote Shamanic Healing — Doris Vargas, MA | Emboldened Women Rise</title>
+  <meta name="description" content="Remote shamanic healing sessions by phone with Doris Vargas, MA — licensed psychotherapist and shamanic practitioner with 25+ years experience. Soul retrieval, energy clearing, plant medicine integration. Serving clients worldwide. Sesiones en español disponibles.">
+  <meta name="keywords" content="remote shamanic healing, distance shamanic healing, phone shamanic session, soul retrieval remote, shamanic practitioner, plant medicine integration, ayahuasca aftercare, bilingual shamanic healer, curandera, sanación chamánica">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --earth: #5d3a1a;
+      --terra: #a0522d;
+      --gold: #c2a36b;
+      --sand: #dcc9a3;
+      --cream: #faf6f0;
+      --deep: #2d1810;
+      --sage: #6b7c5e;
+      --ink: #1e2825;
+      --muted: #5a5a5a;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.7;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--deep) 0%, var(--earth) 40%, var(--terra) 100%);
+      color: white;
+      padding: 80px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(194,163,107,0.15) 0%, transparent 60%);
+    }
+    .hero-inner { position: relative; max-width: 720px; margin: 0 auto; }
+    .hero-eyebrow {
+      font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700; line-height: 1.2; margin-bottom: 16px;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: 18px; font-weight: 300; opacity: 0.9;
+      max-width: 560px; margin: 0 auto 32px;
+    }
+    .hero-cta {
+      display: inline-block; padding: 16px 40px;
+      background: var(--gold); color: var(--deep);
+      font-weight: 700; font-size: 15px; letter-spacing: 1px; text-transform: uppercase;
+      text-decoration: none; border-radius: 4px;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .hero-cta:hover { background: var(--sand); transform: translateY(-2px); }
+    .hero-lang {
+      margin-top: 20px; font-size: 14px; opacity: 0.7;
+      font-style: italic;
+    }
+
+    /* SECTIONS */
+    .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 64px 0; }
+    section:nth-child(even) { background: white; }
+
+    .section-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--terra); margin-bottom: 12px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; font-weight: 600; margin-bottom: 20px; color: var(--deep);
+    }
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 600; margin: 24px 0 8px; color: var(--earth);
+    }
+
+    /* WHO THIS IS FOR */
+    .for-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px;
+    }
+    .for-item {
+      padding: 20px; background: var(--cream); border-radius: 8px;
+      border-left: 3px solid var(--gold);
+    }
+    .for-item p { font-size: 15px; color: var(--muted); margin-top: 4px; }
+    .for-item strong { color: var(--earth); }
+
+    /* WHAT HAPPENS */
+    .steps { counter-reset: step; margin-top: 24px; }
+    .step {
+      display: flex; gap: 20px; margin-bottom: 24px;
+      padding: 20px; background: white; border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    section:nth-child(even) .step { background: var(--cream); }
+    .step-num {
+      counter-increment: step;
+      flex-shrink: 0; width: 44px; height: 44px;
+      background: var(--terra); color: white;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 16px;
+    }
+    .step-num::after { content: counter(step); }
+
+    /* CREDENTIALS */
+    .cred-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;
+    }
+    .cred {
+      padding: 14px 18px; background: var(--cream); border-radius: 8px;
+      font-size: 14px; font-weight: 600; color: var(--earth);
+    }
+
+    /* TESTIMONIALS */
+    .testimonial {
+      padding: 28px; background: var(--cream); border-radius: 12px;
+      margin-bottom: 20px; border-left: 4px solid var(--gold);
+      font-style: italic; font-size: 16px; color: var(--muted);
+    }
+    .testimonial cite {
+      display: block; margin-top: 12px;
+      font-style: normal; font-weight: 600; font-size: 14px; color: var(--earth);
+    }
+
+    /* PACKAGES */
+    .pkg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+    .pkg {
+      padding: 28px; background: white; border-radius: 12px;
+      border: 2px solid var(--sand); text-align: center;
+      transition: border-color 0.3s, transform 0.2s;
+    }
+    .pkg:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .pkg.featured { border-color: var(--terra); background: linear-gradient(180deg, white 0%, #faf3ea 100%); }
+    .pkg-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; color: var(--deep); }
+    .pkg-price { font-size: 32px; font-weight: 700; color: var(--terra); margin: 12px 0 4px; }
+    .pkg-per { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .pkg-save { font-size: 13px; font-weight: 600; color: var(--sage); margin-bottom: 16px; }
+    .pkg-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* CTA SECTION */
+    .cta-section {
+      background: linear-gradient(135deg, var(--deep) 0%, var(--earth) 100%);
+      color: white; text-align: center; padding: 64px 24px;
+    }
+    .cta-section h2 { color: white; }
+    .cta-section p { opacity: 0.85; max-width: 520px; margin: 0 auto 28px; font-size: 17px; }
+
+    /* FOOTER */
+    footer {
+      background: var(--deep); color: rgba(255,255,255,0.6);
+      padding: 32px 24px; text-align: center; font-size: 13px;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* FAQ */
+    details { margin-bottom: 12px; }
+    summary {
+      cursor: pointer; padding: 14px 18px;
+      background: white; border-radius: 8px;
+      font-weight: 600; color: var(--earth); font-size: 15px;
+      list-style: none;
+    }
+    summary::before { content: '+ '; color: var(--gold); font-weight: 700; }
+    details[open] summary::before { content: '− '; }
+    details p { padding: 12px 18px; font-size: 15px; color: var(--muted); }
+
+    @media (max-width: 640px) {
+      .for-grid, .pkg-grid, .cred-grid { grid-template-columns: 1fr; }
+      .hero { padding: 60px 20px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Emboldened Women Rise</div>
+      <h1>Remote Shamanic Healing<br><em>From Anywhere in the World</em></h1>
+      <p class="hero-sub">Deep healing work by phone with a licensed psychotherapist and shamanic practitioner — 25 years of experience guiding people home to themselves.</p>
+      <a href="#book" class="hero-cta">Book a Free Discovery Call</a>
+      <p class="hero-lang">Sesiones disponibles en español · Sessions available in Spanish</p>
+    </div>
+  </div>
+
+  <!-- WHO THIS IS FOR -->
+  <section>
+    <div class="wrap">
+      <div class="section-label">Is This You?</div>
+      <h2>This Work Is For You If…</h2>
+      <div class="for-grid">
+        <div class="for-item">
+          <strong>You've tried talk therapy — and it helped, but something deeper is calling.</strong>
+          <p>You've done the cognitive work. Now your soul is asking for something your mind can't give it.</p>
+        </div>
+        <div class="for-item">
+          <strong>You feel disconnected from yourself, your body, or your sense of purpose.</strong>
+          <p>Something is missing. You can't name it, but you feel its absence every day.</p>
+        </div>
+        <div class="for-item">
+          <strong>You've experienced plant medicine and need integration support.</strong>
+          <p>The ceremony opened something. Now you need a guide who understands both the clinical and the sacred.</p>
+        </div>
+        <div class="for-item">
+          <strong>You're carrying grief, trauma, or ancestral weight that won't shift.</strong>
+          <p>Some things live deeper than the mind. Shamanic work goes where talk therapy can't reach.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="wrap">
+      <div class="section-label">What to Expect</div>
+      <h2>What Happens in a Remote Session</h2>
+      <p style="color:var(--muted); margin-bottom: 24px;">Shamanic healing works through intention and energetic connection — not physical proximity. Phone sessions are just as powerful as in-person work. Here's what a session looks like:</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num"></div>
+          <div>
+            <h3 style="margin-top:0">We Begin With Your Story</h3>
+            <p style="color:var(--muted)">A brief conversation about where you are and what you're carrying. This grounds the work in your specific needs — not a one-size-fits-all protocol.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div>
+            <h3 style="margin-top:0">Guided Into Sacred Space</h3>
+            <p style="color:var(--muted)">Through breathwork, drumming, and guided visualization, we enter a healing state together. You'll be in a comfortable, quiet space. I'll guide you the entire way.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div>
+            <h3 style="margin-top:0">The Healing Work</h3>
+            <p style="color:var(--muted)">Soul retrieval, energy clearing, ancestral healing, spiritual guidance — whatever your system needs. I work with what arises, drawing on 25 years of shamanic practice and clinical training.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div>
+            <h3 style="margin-top:0">Integration & Grounding</h3>
+            <p style="color:var(--muted)">We close with integration — what came through, what it means, and practices to carry the healing forward. You won't be left floating.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section>
+    <div class="wrap">
+      <div class="section-label">Why Doris</div>
+      <h2>A Rare Combination of Depth and Training</h2>
+      <p style="color:var(--muted); margin-bottom: 8px;">Most shamanic practitioners don't have clinical training. Most therapists don't have shamanic depth. Doris has both — and 25 years of practice holding space for people in their most tender moments.</p>
+      <div class="cred-grid">
+        <div class="cred">🎓 MA, Contemplative Psychotherapy — Naropa University</div>
+        <div class="cred">📋 Licensed Psychotherapist — State of Colorado</div>
+        <div class="cred">🌿 Shamanic Practitioner — 25+ Years</div>
+        <div class="cred">🌱 Folk Herbalist & Plant Medicine Teacher</div>
+        <div class="cred">🔵 AcuDetox Practitioner (NADA Protocol)</div>
+        <div class="cred">🌎 Bilingual — English & Spanish</div>
+        <div class="cred">🏔️ Based in the Colorado Mountains (Nederland)</div>
+        <div class="cred">❤️ EMDR Level 1 · PACT Level 1 · Motivational Interviewing</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="wrap">
+      <div class="section-label">Client Experiences</div>
+      <h2>In Their Words</h2>
+      <div class="testimonial">
+        "Doris is a rare gem. Working with her — even remotely — I felt held in a way I've never experienced in years of traditional therapy. She sees what others miss."
+        <cite>— Client, 6+ years</cite>
+      </div>
+      <div class="testimonial">
+        "I didn't think healing over the phone could work. I was wrong. The session was profound. Doris guided me through something I'd been carrying for decades."
+        <cite>— Remote client</cite>
+      </div>
+      <div class="testimonial">
+        "Extraordinaria. Doris tiene un don que trasciende la distancia. Me sentí completamente sostenida y vista."
+        <cite>— Cliente remota, sesión en español</cite>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-top:16px; font-style:italic;">* Testimonials reflect real client experiences. Names withheld for privacy.</p>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages">
+    <div class="wrap">
+      <div class="section-label">Work With Doris</div>
+      <h2>Remote Healing Packages</h2>
+      <p style="color:var(--muted); margin-bottom:8px;">All sessions are conducted by phone. 60–90 minutes each.</p>
+      <div class="pkg-grid">
+        <div class="pkg">
+          <div class="pkg-name">Single Session</div>
+          <div class="pkg-price">$250</div>
+          <div class="pkg-per">60–90 minutes</div>
+          <div class="pkg-desc">A single deep session. Ideal if you want to experience the work before committing to a journey.</div>
+        </div>
+        <div class="pkg featured">
+          <div class="pkg-name">The Healing Journey</div>
+          <div class="pkg-price">$900</div>
+          <div class="pkg-per">4 sessions</div>
+          <div class="pkg-save">Save $100</div>
+          <div class="pkg-desc">Four sessions over 4–8 weeks. Deep, sustained healing work with continuity and integration between sessions. <strong>Most popular.</strong></div>
+        </div>
+        <div class="pkg">
+          <div class="pkg-name">The Deep Roots Path</div>
+          <div class="pkg-price">$1,650</div>
+          <div class="pkg-per">8 sessions</div>
+          <div class="pkg-save">Save $350</div>
+          <div class="pkg-desc">Eight sessions over 3–4 months. For transformational work — soul retrieval, ancestral healing, and building a lasting relationship with your own inner healer.</div>
+        </div>
+        <div class="pkg">
+          <div class="pkg-name">Intro Session</div>
+          <div class="pkg-price">$175</div>
+          <div class="pkg-per">60 minutes · New clients</div>
+          <div class="pkg-desc">Your first session at a reduced rate. No pressure, no commitment. Just come as you are.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="section-label">Common Questions</div>
+      <h2>You Might Be Wondering…</h2>
+
+      <details>
+        <summary>Does remote shamanic healing actually work?</summary>
+        <p>Yes. Shamanic healing works through energetic and intentional connection — not physical touch. Many clients report that phone sessions feel just as deep (sometimes deeper) than in-person work because they're in their own safe space. I've been doing remote work for years with powerful results.</p>
+      </details>
+
+      <details>
+        <summary>What's the difference between this and therapy?</summary>
+        <p>Traditional therapy works primarily with the mind — thoughts, patterns, behaviors. Shamanic healing works with the soul, the energy body, and the spiritual dimension of your experience. They complement each other beautifully. As a licensed psychotherapist AND shamanic practitioner, I bridge both worlds.</p>
+      </details>
+
+      <details>
+        <summary>I've done ayahuasca/plant medicine — can you help with integration?</summary>
+        <p>Absolutely. This is one of my specialties. Plant medicine opens doors. Shamanic integration work helps you make sense of what came through, embody the insights, and continue the healing without the medicine. I understand both the clinical and ceremonial dimensions.</p>
+      </details>
+
+      <details>
+        <summary>Do you work with men?</summary>
+        <p>Yes. While the brand "Emboldened Women Rise" centers women, I work with people of all genders. Healing is healing.</p>
+      </details>
+
+      <details>
+        <summary>¿Puedo tener mi sesión en español?</summary>
+        <p>¡Sí! Ofrezco todas mis sesiones en español. Soy bilingüe y culturalmente sensible. Muchos conceptos de sanación se expresan mejor en nuestro idioma. No necesitas traducir tu alma.</p>
+      </details>
+
+      <details>
+        <summary>What do I need for a phone session?</summary>
+        <p>A quiet, private space where you won't be interrupted. A comfortable place to sit or lie down. That's it. No special equipment, no video. Just your voice and your willingness.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="book">
+    <div class="wrap">
+      <h2>Ready to Begin?</h2>
+      <p>Book a free 15-minute discovery call. No pressure. Just a conversation about where you are and whether this work is right for you.</p>
+      <a href="#" class="hero-cta" style="background:var(--gold); color:var(--deep);">Book Your Free Call</a>
+      <p style="margin-top:20px; font-size:14px; opacity:0.7;">Or call directly: <a href="tel:7204423818" style="color:var(--gold);text-decoration:none">(720) 442-3818</a></p>
+      <p style="margin-top:8px; font-size:14px; opacity:0.7;">Email: <a href="mailto:doris@emboldenedwomenrise.com" style="color:var(--gold);text-decoration:none">doris@emboldenedwomenrise.com</a></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Doris Vargas, MA · Licensed Psychotherapist · Shamanic Practitioner</p>
+    <p style="margin-top:6px;"><a href="https://www.emboldenedwomenrise.com">emboldenedwomenrise.com</a> · Nederland, Colorado</p>
+    <p style="margin-top:6px;">Serving clients worldwide by phone · Sesiones en español disponibles</p>
+  </footer>
+
+</body>
+</html>

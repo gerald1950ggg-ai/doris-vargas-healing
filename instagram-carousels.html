@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Carousel Drafts — Doris Vargas | Emboldened Women Rise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --earth: #5d3a1a;
+      --terra: #a0522d;
+      --gold: #c2a36b;
+      --sand: #dcc9a3;
+      --cream: #faf6f0;
+      --deep: #2d1810;
+      --sage: #6b7c5e;
+      --ink: #1e2825;
+      --muted: #5a5a5a;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.7;
+    }
+
+    /* HEADER */
+    .page-header {
+      background: linear-gradient(135deg, var(--deep) 0%, var(--earth) 40%, var(--terra) 100%);
+      color: white;
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+    .page-header .eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 700; line-height: 1.2; margin-bottom: 12px;
+    }
+    .page-header .meta {
+      font-size: 14px; opacity: 0.75; font-weight: 300;
+    }
+    .page-header .badge {
+      display: inline-block; margin-top: 16px;
+      padding: 6px 16px; background: rgba(194,163,107,0.2);
+      border: 1px solid var(--gold); border-radius: 20px;
+      font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--gold);
+    }
+
+    /* LAYOUT */
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    .main-content { padding: 48px 24px 80px; max-width: 900px; margin: 0 auto; }
+
+    /* TOC */
+    .toc {
+      background: white; border-radius: 12px; padding: 28px 32px;
+      margin-bottom: 48px; border: 1px solid var(--sand);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    }
+    .toc h2 {
+      font-family: 'Playfair Display', serif; font-size: 18px;
+      color: var(--deep); margin-bottom: 16px;
+    }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin-bottom: 8px; }
+    .toc a { color: var(--terra); text-decoration: none; font-weight: 600; }
+    .toc a:hover { color: var(--earth); text-decoration: underline; }
+    .toc .toc-sub { font-size: 13px; color: var(--muted); font-weight: 400; }
+
+    /* SECTION LABEL */
+    .section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--terra); margin-bottom: 8px;
+    }
+
+    /* CAROUSEL BLOCK */
+    .carousel-block {
+      margin-bottom: 64px;
+      background: white; border-radius: 12px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .carousel-header {
+      background: linear-gradient(135deg, var(--earth) 0%, var(--terra) 100%);
+      padding: 28px 32px;
+      color: white;
+    }
+    .carousel-num {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .carousel-header h2 {
+      font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700;
+      color: white; line-height: 1.3;
+    }
+    .carousel-meta {
+      margin-top: 12px; font-size: 13px; opacity: 0.75;
+      display: flex; gap: 16px; flex-wrap: wrap;
+    }
+    .carousel-meta span { display: flex; align-items: center; gap: 6px; }
+
+    .carousel-body { padding: 32px; }
+
+    /* VISUAL DIRECTION */
+    .visual-direction {
+      background: var(--cream); border-radius: 8px; padding: 16px 20px;
+      margin-bottom: 28px; border-left: 3px solid var(--gold);
+    }
+    .visual-direction .vd-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--terra); margin-bottom: 8px;
+    }
+    .visual-direction ul { padding-left: 18px; }
+    .visual-direction li { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+
+    /* SLIDES GRID */
+    .slides-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--terra); margin-bottom: 16px;
+    }
+    .slides-container { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+
+    .slide {
+      border: 1px solid var(--sand); border-radius: 10px; overflow: hidden;
+    }
+    .slide-header {
+      background: var(--sand); padding: 10px 18px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .slide-num {
+      background: var(--terra); color: white;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; flex-shrink: 0;
+    }
+    .slide-title {
+      font-size: 13px; font-weight: 700; color: var(--earth); text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .slide-body {
+      padding: 18px 20px; background: white;
+      font-size: 15px; line-height: 1.7; color: var(--ink);
+    }
+    .slide-body em { color: var(--terra); font-style: italic; }
+    .slide-body strong { color: var(--deep); }
+    .slide-body p { margin-bottom: 8px; }
+    .slide-body p:last-child { margin-bottom: 0; }
+
+    /* CAPTION SECTION */
+    .caption-block {
+      background: #f3f0ec; border-radius: 10px; padding: 24px 26px;
+      margin-bottom: 28px; border: 1px solid var(--sand);
+    }
+    .caption-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--sage); margin-bottom: 12px;
+    }
+    .caption-text { font-size: 14px; color: var(--muted); line-height: 1.75; white-space: pre-wrap; }
+
+    /* HASHTAGS */
+    .hashtag-block { margin-bottom: 8px; }
+    .hashtag-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 10px;
+    }
+    .hashtag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hashtag {
+      background: var(--cream); border: 1px solid var(--sand);
+      padding: 4px 10px; border-radius: 20px;
+      font-size: 12px; color: var(--terra); font-weight: 600;
+    }
+
+    /* PRODUCTION NOTES */
+    .prod-notes {
+      background: white; border-radius: 12px; padding: 32px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      margin-bottom: 40px;
+    }
+    .prod-notes h2 {
+      font-family: 'Playfair Display', serif; font-size: 22px;
+      color: var(--deep); margin-bottom: 20px;
+    }
+    .prod-notes h3 {
+      font-family: 'Playfair Display', serif; font-size: 17px;
+      color: var(--earth); margin: 24px 0 10px;
+    }
+    .prod-notes p { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+    .prod-notes ol, .prod-notes ul { padding-left: 20px; }
+    .prod-notes li { font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+    .prod-notes strong { color: var(--earth); }
+
+    /* SEQUENCE TABLE */
+    .seq-table {
+      width: 100%; border-collapse: collapse; margin-top: 12px;
+    }
+    .seq-table th {
+      background: var(--earth); color: white;
+      padding: 10px 14px; text-align: left;
+      font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .seq-table td {
+      padding: 12px 14px; border-bottom: 1px solid var(--sand);
+      font-size: 14px; color: var(--ink);
+    }
+    .seq-table tr:last-child td { border-bottom: none; }
+    .seq-table tr:nth-child(even) td { background: var(--cream); }
+
+    /* FOOTER */
+    footer {
+      background: var(--deep); color: rgba(255,255,255,0.6);
+      padding: 28px 24px; text-align: center; font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .carousel-body { padding: 20px; }
+      .slide-body { font-size: 14px; }
+    }
+
+    @media print {
+      .carousel-block { box-shadow: none; border: 1px solid var(--sand); page-break-inside: avoid; }
+      .page-header { background: var(--earth) !important; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <div class="eyebrow">Emboldened Women Rise — Internal Review</div>
+    <h1>Instagram Carousel Drafts</h1>
+    <div class="meta">Doris Vargas (@dorisvargas_) · Remote Shamanic Healing · April 2026</div>
+    <div class="badge">🔒 Internal — Team Review Document</div>
+  </div>
+
+  <div class="main-content">
+
+    <!-- TOC -->
+    <div class="toc">
+      <h2>📋 Carousels in This Document</h2>
+      <ol>
+        <li><a href="#carousel-1">5 Signs You Need Soul Retrieval</a> <span class="toc-sub">— 10 slides · Broad educational reach</span></li>
+        <li><a href="#carousel-2">What Actually Happens in a Remote Session</a> <span class="toc-sub">— 10 slides · Trust-building</span></li>
+        <li><a href="#carousel-3">Why Distance Healing Works</a> <span class="toc-sub">— 10 slides · Objection handling</span></li>
+        <li><a href="#carousel-4">From Therapy to Shamanic Healing</a> <span class="toc-sub">— 10 slides · Therapy-adjacent audience</span></li>
+        <li><a href="#carousel-5">Plant Medicine Aftercare</a> <span class="toc-sub">— 10 slides · Integration community</span></li>
+        <li><a href="#carousel-6">Sanación a Distancia</a> <span class="toc-sub">— 10 slides · Spanish-speaking audience</span></li>
+        <li><a href="#prod-notes">Production Notes &amp; Posting Strategy</a></li>
+      </ol>
+    </div>
+
+    <!-- CAROUSEL 1 -->
+    <div class="carousel-block" id="carousel-1">
+      <div class="carousel-header">
+        <div class="carousel-num">Carousel 01 of 06</div>
+        <h2>5 Signs You Need Soul Retrieval</h2>
+        <div class="carousel-meta">
+          <span>📊 10 Slides</span>
+          <span>🎯 Broad Educational Reach</span>
+          <span>📅 Post First</span>
+        </div>
+      </div>
+      <div class="carousel-body">
+
+        <div class="visual-direction">
+          <div class="vd-label">🎨 Visual Direction</div>
+          <ul>
+            <li>Earthy palette: deep ochre, terracotta, forest green, off-white</li>
+            <li>Imagery: close-up of hands holding soil or dried herbs, soft natural light, botanical elements</li>
+            <li>Font: warm serif (Cormorant Garamond) for headlines, clean sans-serif for body</li>
+            <li>No stock photo vibes — raw, natural textures</li>
+          </ul>
+        </div>
+
+        <div class="slides-label">📱 Slides</div>
+        <div class="slides-container">
+
+          <div class="slide">
+            <div class="slide-header">
+              <div class="slide-num">1</div>
+              <div class="slide-title">Title Slide</div>
+            </div>
+            <div class="slide-body">
+              <p><strong>5 Signs You Need Soul Retrieval</strong></p>
+              <p><em>Your soul may be calling you home.</em></p>
+              <p>— Doris Vargas, MA | Shamanic Healer &amp; Psychotherapist<br>🌿 @dorisvargas_</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header">
+              <div class="slide-num">2</div>
+              <div class="slide-title">What Is Soul Retrieval?</div>
+            </div>
+            <div class="slide-body">
+              <p><strong>What is soul retrieval?</strong></p>
+              <p>In shamanic tradition, trauma doesn't just live in the mind or body.</p>
+              <p>Parts of our soul — our vital life force — can fragment and leave during overwhelming experiences.</p>
+              <p>Soul retrieval is the ancient practice of bringing those parts back.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header">
+              <div class="slide-num">3</div>
+              <div class="slide-title">Sign #1</div>
+            </div>
+            <div class="slide-body">
+              <p><strong>1. You feel like part of you "checked out" after a painful experience.</strong></p>
+              <p>A breakup. A loss. An accident. A childhood moment no one else remembers.</p>
+              <p>You kept going — but something essential felt like it stayed behind.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header">
+              <div class="slide-num">4</div>
+              <div class="slide-title">Sign #2</div>
+            </div>
+            <div class="slide-body">
+              <p><strong>2. You've done years of therapy and still feel a hollow emptiness inside.</strong></p>
+              <p>You've done the work. You have the insights.</p>
+              <p>But understanding <em>why</em> you feel broken doesn't seem to fill the hole.</p>
+              <p>That gap? It might not be psychological. It might be spiritual.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header">
+              <div class="slide-num">5</div>
+              <div class="slide-title">Sign #3</div>
+            </div>
+            <div class="slide-body">
+              <p><strong>3. You feel chronically numb, disconnected, or like you're watching your life from outside yourself.</strong></p>
+              <p>Dissociation isn't just a trauma response.</p>
+              <p>It can be the soul's way of protecting itself while waiting to be found.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header">
+              <div class="slide-num">6</div>
+              <div class="slide-title">Sign #4</div>
+            </div>
+            <div class="slide-body">
+              <p><strong>4. You feel inexplicably drawn to shamanism, plant medicine, or indigenous healing traditions.</strong></p>
+              <p>That pull is information.</p>
+              <p>Something in you recognizes a path that goes deeper than modern psychology alone can reach.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header">
+              <div class="slide-num">7</div>
+              <div class="slide-title">Sign #5</div>
+            </div>
+            <div class="slide-body">
+              <p><strong>5. People describe you as strong, capable, together — but inside, you feel utterly lost.</strong></p>
+              <p>The high-functioning exterior is a survival strategy.</p>
+              <p>But your deeper self is exhausted of performing wholeness it hasn't actually found yet.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header">
+              <div class="slide-num">8</div>
+              <div class="slide-title">Reframe</div>
+            </div>
+            <div class="slide-body">
+              <p><strong>These aren't signs of weakness.</strong></p>
+              <p>They are invitations.</p>
+              <p>Your soul has not abandoned you — it is waiting to be called home.</p>
+              <p>That's what we do together.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header">
+              <div class="slide-num">9</div>
+              <div class="slide-title">About Doris</div>
+            </div>
+            <div class="slide-body">
+              <p><strong>I'm Doris.</strong></p>
+              <p>Shamanic healer, licensed psychotherapist, folk herbalist.<br>25+ years walking between worlds.</p>
+              <p>I work with clients by phone — anywhere in the world.</p>
+              <p><em>Your geography is not your limit.</em></p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header">
+              <div class="slide-num">10</div>
+              <div class="slide-title">CTA</div>
+            </div>
+            <div class="slide-body">
+              <p><strong>Ready to come home to yourself?</strong></p>
+              <p>📞 Book a free discovery call<br>Link in bio → @dorisvargas_</p>
+              <p><em>Remote sessions available worldwide.<br>Bilingual: English &amp; Spanish</em></p>
+            </div>
+          </div>
+
+        </div><!-- /slides-container -->
+
+        <div class="caption-block">
+          <div class="caption-label">📝 Caption</div>
+          <div class="caption-text">That hollow feeling that won't go away? The years of therapy that gave you understanding but not relief? The sense that part of you left a long time ago?
+
+You're not broken. You may be experiencing soul loss — one of the oldest concepts in shamanic healing traditions around the world.
+
+Soul retrieval is not metaphor. It's a real, structured healing process that I've practiced for 25+ years with clients who had tried everything else.
+
+I work by phone with clients worldwide. No travel required. No ceremony required. Just you, your readiness, and real healing work.
+
+Save this post if any of these signs spoke to you. 🌿
+
+Book a free discovery call → link in bio</div>
+        </div>
+
+        <div class="hashtag-block">
+          <div class="hashtag-label">🏷️ Hashtags</div>
+          <div class="hashtag-list">
+            <span class="hashtag">#SoulRetrieval</span><span class="hashtag">#ShamanicHealing</span><span class="hashtag">#WomensHealing</span><span class="hashtag">#SpiritualHealing</span><span class="hashtag">#TraumaHealing</span><span class="hashtag">#ShamanicPractitioner</span><span class="hashtag">#PlantMedicine</span><span class="hashtag">#EmboldeneWomenRise</span><span class="hashtag">#RemoteHealing</span><span class="hashtag">#HolisticHealing</span><span class="hashtag">#PhoneHealing</span><span class="hashtag">#Psychotherapy</span><span class="hashtag">#Naropa</span><span class="hashtag">#IntegrativeHealing</span><span class="hashtag">#IndigenousHealing</span><span class="hashtag">#BoulderColorado</span><span class="hashtag">#WomenHealers</span><span class="hashtag">#SoulWork</span><span class="hashtag">#DeepHealing</span><span class="hashtag">#SpiritualAwakening</span>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /carousel-1 -->
+
+    <!-- CAROUSEL 2 -->
+    <div class="carousel-block" id="carousel-2">
+      <div class="carousel-header">
+        <div class="carousel-num">Carousel 02 of 06</div>
+        <h2>What Actually Happens in a Remote Shamanic Session</h2>
+        <div class="carousel-meta">
+          <span>📊 10 Slides</span>
+          <span>🎯 Trust-Building</span>
+          <span>📅 Post Third</span>
+        </div>
+      </div>
+      <div class="carousel-body">
+
+        <div class="visual-direction">
+          <div class="vd-label">🎨 Visual Direction</div>
+          <ul>
+            <li>Deep blues and purples at night sky depth, with warm gold accents</li>
+            <li>Imagery: candle flame, smoke curling, phone resting on wood surrounded by crystals/herbs, journal pages</li>
+            <li>Feels intimate, not mystical-performance — like a healer's quiet workspace</li>
+          </ul>
+        </div>
+
+        <div class="slides-label">📱 Slides</div>
+        <div class="slides-container">
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">1</div><div class="slide-title">Title Slide</div></div>
+            <div class="slide-body">
+              <p><strong>What Actually Happens in a Remote Shamanic Session</strong></p>
+              <p><em>(No, you don't need to be in the same room.)</em></p>
+              <p>— Doris Vargas, MA<br>Shamanic Healer | Licensed Psychotherapist</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">2</div><div class="slide-title">The Question</div></div>
+            <div class="slide-body">
+              <p><strong>I hear this a lot:</strong></p>
+              <p><em>"How does shamanic healing even work over the phone?"</em></p>
+              <p>It's a fair question. Let me take you inside a real session.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">3</div><div class="slide-title">Before We Meet</div></div>
+            <div class="slide-body">
+              <p><strong>Before we meet:</strong></p>
+              <p>You receive a short intake form — your history, what you're carrying, your intention for the session.</p>
+              <p>You don't need to prepare anything elaborate.</p>
+              <p>Just bring yourself, somewhere quiet, and whatever is heavy on your heart.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">4</div><div class="slide-title">We Begin With Grounding</div></div>
+            <div class="slide-body">
+              <p><strong>We begin with grounding.</strong></p>
+              <p>I open sacred space — calling in the directions, the elements, your helping spirits and ancestors.</p>
+              <p>You don't need to believe in this. You just need to be willing.</p>
+              <p>Your nervous system will respond whether your mind is convinced or not.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">5</div><div class="slide-title">We Talk — Differently</div></div>
+            <div class="slide-body">
+              <p><strong>We talk — but differently than therapy.</strong></p>
+              <p>I'm listening for what's <em>underneath</em> your words.</p>
+              <p>The places your voice changes. The stories you've never said out loud.</p>
+              <p>The threads that lead back to the original wound.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">6</div><div class="slide-title">The Shamanic Work Begins</div></div>
+            <div class="slide-body">
+              <p><strong>Then the shamanic work begins.</strong></p>
+              <p>I may journey on your behalf — entering non-ordinary reality to retrieve information, power, or lost soul parts.</p>
+              <p>You may feel this as warmth, emotion, a shift in your body, even tears you didn't expect.</p>
+              <p>Distance does not diminish this. Energy has no zip code.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">7</div><div class="slide-title">What I Bring Back</div></div>
+            <div class="slide-body">
+              <p><strong>I bring back what I find.</strong></p>
+              <p>Sometimes it's a message. Sometimes a soul part. Sometimes an extraction of something that's been sitting in your field for decades.</p>
+              <p>I tell you what I encountered — and we integrate it together.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">8</div><div class="slide-title">We Close With Integration</div></div>
+            <div class="slide-body">
+              <p><strong>We close with integration.</strong></p>
+              <p>This is where my psychotherapy training matters.</p>
+              <p>I'm not just a channel — I'm trained to help you understand and anchor what happened in your lived experience.</p>
+              <p>Healing that doesn't integrate doesn't hold.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">9</div><div class="slide-title">After Your Session</div></div>
+            <div class="slide-body">
+              <p><strong>After your session:</strong></p>
+              <p>You receive follow-up guidance — practices, plant allies, or simple rituals to support your integration.</p>
+              <p>Most clients describe feeling lighter, clearer, and more like themselves than they have in years.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">10</div><div class="slide-title">CTA</div></div>
+            <div class="slide-body">
+              <p><strong>Curious what a session could look like for <em>you</em>?</strong></p>
+              <p>📞 Book a free 30-minute discovery call<br>No obligation. Just a real conversation.</p>
+              <p>Link in bio → @dorisvargas_<br><em>Worldwide. By phone.</em></p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="caption-block">
+          <div class="caption-label">📝 Caption</div>
+          <div class="caption-text">Shamanic healing over the phone sounds impossible — until you experience it.
+
+I've worked with clients in Europe, Latin America, across the US, and around the world. Not once has distance been the barrier people feared.
+
+A session with me isn't mystical performance. It's deep, structured, and held by 25+ years of training in both shamanic tradition and licensed clinical psychotherapy.
+
+I walk between two worlds so you don't have to choose between them.
+
+Drop a 🌿 in the comments if you've been curious but didn't know where to start.
+
+Free discovery call → link in bio</div>
+        </div>
+
+        <div class="hashtag-block">
+          <div class="hashtag-label">🏷️ Hashtags</div>
+          <div class="hashtag-list">
+            <span class="hashtag">#ShamanicHealing</span><span class="hashtag">#RemoteHealing</span><span class="hashtag">#ShamanicSession</span><span class="hashtag">#PhoneHealing</span><span class="hashtag">#WhatIsShamanism</span><span class="hashtag">#HolisticTherapy</span><span class="hashtag">#SoulHealing</span><span class="hashtag">#IntegrativeHealing</span><span class="hashtag">#EmboldeneWomenRise</span><span class="hashtag">#DorisVargas</span><span class="hashtag">#LicensedTherapist</span><span class="hashtag">#ShamanicPractitioner</span><span class="hashtag">#WomensWisdom</span><span class="hashtag">#HealingWork</span><span class="hashtag">#SpiritualHealing</span><span class="hashtag">#PlantMedicineIntegration</span><span class="hashtag">#NaropaUniversity</span><span class="hashtag">#ConsciousHealing</span><span class="hashtag">#BodyMindSpirit</span>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /carousel-2 -->
+
+    <!-- CAROUSEL 3 -->
+    <div class="carousel-block" id="carousel-3">
+      <div class="carousel-header">
+        <div class="carousel-num">Carousel 03 of 06</div>
+        <h2>Why Distance Healing Works</h2>
+        <div class="carousel-meta">
+          <span>📊 10 Slides</span>
+          <span>🎯 Objection Handling</span>
+          <span>📅 Post Second</span>
+        </div>
+      </div>
+      <div class="carousel-body">
+
+        <div class="visual-direction">
+          <div class="vd-label">🎨 Visual Direction</div>
+          <ul>
+            <li>Warm amber and deep indigo</li>
+            <li>Imagery: phone call visualization, thread or light connecting two hands across space, maps with glowing points, night sky</li>
+            <li>Conveys connection across distance — not isolation, but relationship across miles</li>
+          </ul>
+        </div>
+
+        <div class="slides-label">📱 Slides</div>
+        <div class="slides-container">
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">1</div><div class="slide-title">Title Slide</div></div>
+            <div class="slide-body">
+              <p><strong>Why Distance Healing Works</strong></p>
+              <p><em>The question I get asked the most — answered honestly.</em></p>
+              <p>— Doris Vargas, MA<br>Remote Shamanic Healer</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">2</div><div class="slide-title">The Skeptic's Question</div></div>
+            <div class="slide-body">
+              <p><strong>The skeptic's question:</strong></p>
+              <p><em>"Isn't being in the same room important? Doesn't healing require physical presence?"</em></p>
+              <p>It's a reasonable thing to wonder.</p>
+              <p>Here's what 25 years of practice — and thousands of years of tradition — have taught me.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">3</div><div class="slide-title">Shamanism Has Always Been Remote</div></div>
+            <div class="slide-body">
+              <p><strong>Shamanism has always been "remote."</strong></p>
+              <p>Indigenous healers have journeyed on behalf of people far away since the beginning of recorded spiritual practice.</p>
+              <p>The shaman does not heal <em>at</em> you. They work in a dimension that is not bound by geography.</p>
+              <p>Phone, or same-room — the spirit world doesn't care.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">4</div><div class="slide-title">Energy &amp; Postal Codes</div></div>
+            <div class="slide-body">
+              <p><strong>Energy doesn't operate on postal codes.</strong></p>
+              <p>The work happens in non-ordinary reality — a space accessed through intention and sacred practice.</p>
+              <p>Your physical location and mine are both just… coordinates.</p>
+              <p>What connects us is something older than Google Maps.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">5</div><div class="slide-title">Your Nervous System Responds to Voice</div></div>
+            <div class="slide-body">
+              <p><strong>Your nervous system responds to voice.</strong></p>
+              <p>Tone. Resonance. Presence.</p>
+              <p>Even through a phone line, a regulated nervous system can help regulate another.</p>
+              <p>This is neuroscience, not just spirituality.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">6</div><div class="slide-title">What I've Noticed</div></div>
+            <div class="slide-body">
+              <p><strong>What I've noticed in 25+ years:</strong></p>
+              <p>Remote clients often go <em>deeper</em> than in-person clients.</p>
+              <p>They're in their own space. Their own bed, their own altar, their own safety.</p>
+              <p>Familiar surroundings lower defenses in ways an office never can.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">7</div><div class="slide-title">What Makes It Work</div></div>
+            <div class="slide-body">
+              <p><strong>What makes it work:</strong></p>
+              <p>✦ Your clear intention<br>✦ My training and years of practice<br>✦ Sacred space held at both ends<br>✦ Real presence — not just talking, but <em>attending</em></p>
+              <p>These don't require proximity.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">8</div><div class="slide-title">The Results</div></div>
+            <div class="slide-body">
+              <p><strong>The results speak clearly.</strong></p>
+              <p>Clients from Mexico City to Madrid to Minnesota have experienced soul retrievals, extractions, and deep psycho-spiritual breakthroughs — all by phone.</p>
+              <p>If distance healing didn't work, they wouldn't come back.</p>
+              <p>They come back.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">9</div><div class="slide-title">What You Do Need</div></div>
+            <div class="slide-body">
+              <p><strong>What you <em>do</em> need:</strong></p>
+              <p>→ A quiet space for 60-90 minutes<br>→ Willingness (skepticism is fine — willingness is enough)<br>→ A phone or video call</p>
+              <p>That's genuinely it.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">10</div><div class="slide-title">CTA</div></div>
+            <div class="slide-body">
+              <p><strong>Still have questions? Good.</strong></p>
+              <p>That's what the discovery call is for.</p>
+              <p>📞 Free 30-minute conversation — no commitment, no pressure.</p>
+              <p>Link in bio → @dorisvargas_</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="caption-block">
+          <div class="caption-label">📝 Caption</div>
+          <div class="caption-text">"But can you really do deep healing over the phone?"
+
+Yes. I can. I have. For 25+ years and counting, with clients on multiple continents.
+
+Distance healing isn't a compromise — it's a feature. You get to be in YOUR space. Your sacred corner. Your bed at 7pm with a candle lit.
+
+That's not less than being in an office. For a lot of people, it's more.
+
+I bridge shamanic tradition with licensed clinical psychotherapy. This is real work, done with real rigor, from wherever you are.
+
+Save this post to share with someone who's been on the fence. 💛
+
+Book your discovery call → link in bio</div>
+        </div>
+
+        <div class="hashtag-block">
+          <div class="hashtag-label">🏷️ Hashtags</div>
+          <div class="hashtag-list">
+            <span class="hashtag">#DistanceHealing</span><span class="hashtag">#RemoteHealing</span><span class="hashtag">#OnlineHealing</span><span class="hashtag">#ShamanicHealing</span><span class="hashtag">#PhoneTherapy</span><span class="hashtag">#EnergyHealing</span><span class="hashtag">#SpiritualHealing</span><span class="hashtag">#EmboldeneWomenRise</span><span class="hashtag">#HealingFromHome</span><span class="hashtag">#DorisVargas</span><span class="hashtag">#ShamanicPractitioner</span><span class="hashtag">#WomensHealing</span><span class="hashtag">#SoulHealing</span><span class="hashtag">#HolisticWellness</span><span class="hashtag">#BodyMindSpirit</span><span class="hashtag">#SpiritualPsychotherapy</span><span class="hashtag">#ConsciousLiving</span>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /carousel-3 -->
+
+    <!-- CAROUSEL 4 -->
+    <div class="carousel-block" id="carousel-4">
+      <div class="carousel-header">
+        <div class="carousel-num">Carousel 04 of 06</div>
+        <h2>From Therapy to Shamanic Healing: A Bridge, Not a Replacement</h2>
+        <div class="carousel-meta">
+          <span>📊 10 Slides</span>
+          <span>🎯 Therapy-Adjacent Audience</span>
+          <span>📅 Post Fourth</span>
+        </div>
+      </div>
+      <div class="carousel-body">
+
+        <div class="visual-direction">
+          <div class="vd-label">🎨 Visual Direction</div>
+          <ul>
+            <li>Soft sage green, warm cream, muted gold</li>
+            <li>Imagery: two paths converging, a bridge over water, open book next to herbs or a feather, notebook and candle</li>
+            <li>Feels professional but human — not either/or, but both/and</li>
+          </ul>
+        </div>
+
+        <div class="slides-label">📱 Slides</div>
+        <div class="slides-container">
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">1</div><div class="slide-title">Title Slide</div></div>
+            <div class="slide-body">
+              <p><strong>From Therapy to Shamanic Healing:<br>A Bridge, Not a Replacement</strong></p>
+              <p><em>For the person doing the work — and still feeling like something's missing.</em></p>
+              <p>— Doris Vargas, MA, LPC</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">2</div><div class="slide-title">Sound Familiar?</div></div>
+            <div class="slide-body">
+              <p><strong>If you've been in therapy, this might sound familiar:</strong></p>
+              <p>You understand your patterns.<br>You know where they came from.<br>You have language for your wounds.</p>
+              <p>And yet — at 2am, the emptiness is still there.</p>
+              <p><em>Understanding is not the same as healing.</em></p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">3</div><div class="slide-title">Modern Therapy Is Powerful</div></div>
+            <div class="slide-body">
+              <p><strong>Modern therapy is powerful.</strong></p>
+              <p>CBT, EMDR, somatic work, attachment theory — these are real tools that help real people.</p>
+              <p>I'm a licensed psychotherapist. I believe in this work.</p>
+              <p><em>And</em> — it doesn't reach everything.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">4</div><div class="slide-title">What Therapy Often Can't Reach</div></div>
+            <div class="slide-body">
+              <p><strong>What therapy often can't reach:</strong></p>
+              <p>→ Wounds that happened before you had words<br>→ Ancestral and lineage trauma<br>→ Soul loss from pre-verbal or spiritual experiences<br>→ The dimension of meaning — <em>why am I here, what is my life for</em></p>
+              <p>These live in territory psychology wasn't designed to map.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">5</div><div class="slide-title">Where Shamanism Begins</div></div>
+            <div class="slide-body">
+              <p><strong>This is where shamanism begins.</strong></p>
+              <p>Not as a replacement for therapy.<br>Not as the "woo" alternative for people who've given up.</p>
+              <p>But as a different map of the same territory.</p>
+              <p>Shamanism asks: <em>where did you lose yourself, and how do we bring you home?</em></p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">6</div><div class="slide-title">I Hold Both</div></div>
+            <div class="slide-body">
+              <p><strong>I hold both.</strong></p>
+              <p>My MA in Contemplative Psychotherapy from Naropa University sits alongside 25+ years of shamanic practice.</p>
+              <p>In a session, I'm drawing on both — the clinical and the sacred — simultaneously.</p>
+              <p>You don't have to choose. I've already integrated it.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">7</div><div class="slide-title">In Practice</div></div>
+            <div class="slide-body">
+              <p><strong>What this looks like in practice:</strong></p>
+              <p>Your therapist helps you understand the story.<br>We go into the story itself — and work at the root.</p>
+              <p>Many of my clients continue with their existing therapists. The work is complementary, not competitive.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">8</div><div class="slide-title">Signs It's the Missing Piece</div></div>
+            <div class="slide-body">
+              <p><strong>Signs shamanic work might be the missing piece:</strong></p>
+              <p>✦ You feel "therapy'd out" but not healed<br>✦ You crave a spiritual dimension to your healing<br>✦ You've had plant medicine experiences that therapy can't contextualize<br>✦ You feel disconnected from your body, your lineage, your purpose<br>✦ You've done cognitive work but your body still holds the wound</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">9</div><div class="slide-title">A Note on Safety</div></div>
+            <div class="slide-body">
+              <p><strong>A note on safety:</strong></p>
+              <p>Because I'm also a licensed therapist, I know where the edges are.</p>
+              <p>If something comes up that needs clinical support, we have that container.</p>
+              <p>You're never just handed a mystical experience and left to figure it out alone.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">10</div><div class="slide-title">CTA</div></div>
+            <div class="slide-body">
+              <p><strong>Already in therapy and curious what's next?</strong></p>
+              <p>Let's talk.</p>
+              <p>📞 Free discovery call — 30 minutes, no commitment<br>Link in bio → @dorisvargas_</p>
+              <p><em>Worldwide. By phone. English &amp; Spanish.</em></p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="caption-block">
+          <div class="caption-label">📝 Caption</div>
+          <div class="caption-text">I hear this all the time: "I've done years of therapy. I've done the work. But something is still missing."
+
+That something might be the part of healing that psychology alone wasn't built to reach.
+
+I'm both a licensed psychotherapist AND a shamanic healer — which means you don't have to choose between intellectual depth and spiritual depth. I hold both.
+
+This isn't about abandoning modern psychology. It's about going into the rooms it doesn't have keys for.
+
+Who here has had this experience? Tell me in the comments. 👇
+
+Discovery call → link in bio</div>
+        </div>
+
+        <div class="hashtag-block">
+          <div class="hashtag-label">🏷️ Hashtags</div>
+          <div class="hashtag-list">
+            <span class="hashtag">#ShamanicTherapy</span><span class="hashtag">#IntegrativeHealing</span><span class="hashtag">#HolisticPsychotherapy</span><span class="hashtag">#BeyondTherapy</span><span class="hashtag">#SoulHealing</span><span class="hashtag">#ContemplativePsychology</span><span class="hashtag">#Naropa</span><span class="hashtag">#LicensedTherapist</span><span class="hashtag">#ShamanicHealing</span><span class="hashtag">#EmboldeneWomenRise</span><span class="hashtag">#WomensHealing</span><span class="hashtag">#TraumaHealing</span><span class="hashtag">#SpiritualHealing</span><span class="hashtag">#MindBodySpirit</span><span class="hashtag">#TherapyAndMore</span><span class="hashtag">#MentalHealthAndSpirituality</span><span class="hashtag">#DorisVargas</span><span class="hashtag">#RemoteHealing</span>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /carousel-4 -->
+
+    <!-- CAROUSEL 5 -->
+    <div class="carousel-block" id="carousel-5">
+      <div class="carousel-header">
+        <div class="carousel-num">Carousel 05 of 06</div>
+        <h2>Plant Medicine Aftercare: What Happens After the Ceremony Ends</h2>
+        <div class="carousel-meta">
+          <span>📊 10 Slides</span>
+          <span>🎯 Integration Community</span>
+          <span>📅 Post Fifth</span>
+        </div>
+      </div>
+      <div class="carousel-body">
+
+        <div class="visual-direction">
+          <div class="vd-label">🎨 Visual Direction</div>
+          <ul>
+            <li>Deep forest greens, dark earth tones, soft gold and amber</li>
+            <li>Imagery: jungle leaves, morning light through trees, cup of tea in quiet morning, hands writing in a journal</li>
+            <li>Feels like the morning after — tender, alive, uncertain, real</li>
+          </ul>
+        </div>
+
+        <div class="slides-label">📱 Slides</div>
+        <div class="slides-container">
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">1</div><div class="slide-title">Title Slide</div></div>
+            <div class="slide-body">
+              <p><strong>Plant Medicine Aftercare:<br>What Happens After the Ceremony Ends</strong></p>
+              <p><em>The ceremony opened the door.<br>Integration is what you do with what you found.</em></p>
+              <p>— Doris Vargas, MA</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">2</div><div class="slide-title">You Came Back Changed</div></div>
+            <div class="slide-body">
+              <p><strong>You came back from ceremony changed.</strong></p>
+              <p>You saw things. Felt things. Maybe wept for hours.</p>
+              <p>The facilitators embraced you at closing circle.<br>Then you got in a car. Drove home. And the world was exactly the same.</p>
+              <p><em>But you weren't.</em></p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">3</div><div class="slide-title">The Integration Gap</div></div>
+            <div class="slide-body">
+              <p><strong>This is the integration gap.</strong></p>
+              <p>The plant medicine gave you an experience.</p>
+              <p>What it cannot give you is the work of <em>weaving that experience into your actual life.</em></p>
+              <p>That part is yours. And it's harder than the ceremony.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">4</div><div class="slide-title">Without Support</div></div>
+            <div class="slide-body">
+              <p><strong>What commonly happens without support:</strong></p>
+              <p>→ The insights fade within weeks<br>→ Old patterns return — sometimes stronger<br>→ Spiritual bypassing sets in<br>→ Re-traumatization or destabilization<br>→ A craving for more medicine before the last one has been integrated</p>
+              <p>This isn't failure. It's what happens without a container.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">5</div><div class="slide-title">What Integration Looks Like</div></div>
+            <div class="slide-body">
+              <p><strong>What integration actually looks like:</strong></p>
+              <p>✦ Translating visionary experience into behavioral change<br>✦ Working through what the medicine <em>pointed at</em> (not just what you saw)<br>✦ Tracking what shifted in your body, your relationships, your patterns<br>✦ Holding the grief, the revelations, the shadows that came up<br>✦ Making it real in the life you actually live</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">6</div><div class="slide-title">Where Shamanism Meets Integration</div></div>
+            <div class="slide-body">
+              <p><strong>Where shamanism and integration meet:</strong></p>
+              <p>Many plant medicine experiences open shamanic dimensions — ancestor contact, spirit encounters, soul retrieval, extraction of wounds.</p>
+              <p>If you encountered something in ceremony that felt bigger than psychology can explain…</p>
+              <p><em>It might require a shamanic framework to properly integrate it.</em></p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">7</div><div class="slide-title">What I Bring</div></div>
+            <div class="slide-body">
+              <p><strong>What I bring to integration work:</strong></p>
+              <p>→ 25+ years as a shamanic practitioner — I can contextualize what you experienced<br>→ Licensed psychotherapist — I know how to hold trauma, dissociation, and overwhelm<br>→ Folk herbalist — plant allies to support your nervous system<br>→ All of this, by phone, wherever you are in the world</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">8</div><div class="slide-title">A Note on Timing</div></div>
+            <div class="slide-body">
+              <p><strong>A note on timing:</strong></p>
+              <p>Integration support is most powerful in the first 3 months after ceremony.</p>
+              <p>But it's never too late.</p>
+              <p>I've worked with people integrating ceremonies from 5+ years ago that never fully landed.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">9</div><div class="slide-title">You're Not Alone</div></div>
+            <div class="slide-body">
+              <p><strong>If you're sitting with a ceremony that changed you — and don't know what to do next:</strong></p>
+              <p>You're not supposed to figure it out alone.</p>
+              <p>The medicine opened a door. The work is walking through it with support.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">10</div><div class="slide-title">CTA</div></div>
+            <div class="slide-body">
+              <p><strong>Let's work with what you found.</strong></p>
+              <p>📞 Free discovery call — 30 minutes<br>Link in bio → @dorisvargas_</p>
+              <p><em>Remote sessions worldwide.<br>Bilingual: English &amp; Spanish</em></p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="caption-block">
+          <div class="caption-label">📝 Caption</div>
+          <div class="caption-text">The ceremony isn't the healing. It's the invitation.
+
+Real integration — the kind that actually changes how you live — requires time, structure, and support from someone who can meet you in the terrain the medicine opened.
+
+I've spent 25+ years bridging the shamanic and the psychological. I can hold what you brought back from ceremony, make sense of the edges where psychology stops and spirit begins, and help you actually live what you learned.
+
+If you've done plant medicine and feel like you haven't quite landed — you're not alone, and you don't have to be.
+
+Share this with someone who needs to hear it. 🌿
+
+Discovery call → link in bio</div>
+        </div>
+
+        <div class="hashtag-block">
+          <div class="hashtag-label">🏷️ Hashtags</div>
+          <div class="hashtag-list">
+            <span class="hashtag">#PlantMedicineIntegration</span><span class="hashtag">#AyahuascaIntegration</span><span class="hashtag">#PsilocybinIntegration</span><span class="hashtag">#PsychedelicIntegration</span><span class="hashtag">#ShamanicHealing</span><span class="hashtag">#PostCeremony</span><span class="hashtag">#HealingJourney</span><span class="hashtag">#PlantMedicine</span><span class="hashtag">#SpiritualIntegration</span><span class="hashtag">#EmboldeneWomenRise</span><span class="hashtag">#ShamanicPractitioner</span><span class="hashtag">#DorisVargas</span><span class="hashtag">#WomensHealing</span><span class="hashtag">#TraumaIntegration</span><span class="hashtag">#RemoteHealing</span><span class="hashtag">#PhoneHealing</span><span class="hashtag">#ConsciousHealing</span><span class="hashtag">#Ayahuasca</span><span class="hashtag">#SacredMedicine</span>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /carousel-5 -->
+
+    <!-- CAROUSEL 6 -->
+    <div class="carousel-block" id="carousel-6">
+      <div class="carousel-header">
+        <div class="carousel-num">Carousel 06 of 06</div>
+        <h2>Sanación a Distancia: Tu Guía para la Sanación Chamánica</h2>
+        <div class="carousel-meta">
+          <span>📊 10 Slides</span>
+          <span>🎯 Español — Audiencia Hispanohablante</span>
+          <span>📅 Post Sixth</span>
+        </div>
+      </div>
+      <div class="carousel-body">
+
+        <div class="visual-direction">
+          <div class="vd-label">🎨 Visual Direction</div>
+          <ul>
+            <li>Rich terracotta, deep magenta, woven textile patterns (Latin American aesthetic traditions)</li>
+            <li>Imagery: marigolds (cempasúchil), copal smoke, braided hair with flowers, hands in prayer, earth tones</li>
+            <li>Warm, familial, spiritual — like a wise elder's home altar, not a wellness brand</li>
+          </ul>
+        </div>
+
+        <div class="slides-label">📱 Diapositivas</div>
+        <div class="slides-container">
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">1</div><div class="slide-title">Título</div></div>
+            <div class="slide-body">
+              <p><strong>Sanación a Distancia:<br>Tu Guía para la Sanación Chamánica</strong></p>
+              <p><em>¿Puedes sanar profundamente desde donde estás?<br>Sí. Y esto es cómo.</em></p>
+              <p>— Doris Vargas, MA<br>Sanadora Chamánica | Psicoterapeuta Licenciada<br>🌸 @dorisvargas_</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">2</div><div class="slide-title">Para Las Que Cargan</div></div>
+            <div class="slide-body">
+              <p><strong>Para las que llevan mucho tiempo cargando algo que no saben nombrar.</strong></p>
+              <p>Ese peso que no se va.<br>Ese vacío que ni la terapia, ni las oraciones, ni el tiempo han llenado.</p>
+              <p>No estás rota.<br>Puede ser que una parte de ti esté esperando ser traída de vuelta.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">3</div><div class="slide-title">¿Qué Es la Sanación Chamánica?</div></div>
+            <div class="slide-body">
+              <p><strong>¿Qué es la sanación chamánica?</strong></p>
+              <p>El chamanismo es una de las tradiciones espirituales más antiguas del mundo — presente en todas las culturas indígenas, incluyendo las de América Latina.</p>
+              <p>La sanadora chamánica trabaja en mundos no ordinarios para recuperar lo que se perdió: vitalidad, partes del alma, poder personal.</p>
+              <p>No es magia. Es medicina ancestral.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">4</div><div class="slide-title">¿Y Por Qué a Distancia?</div></div>
+            <div class="slide-body">
+              <p><strong>¿Y por qué a distancia?</strong></p>
+              <p>Porque el trabajo chamánico no ocurre en el espacio físico.<br>Ocurre en la dimensión del espíritu — que no tiene fronteras.</p>
+              <p>He trabajado con mujeres en México, Colombia, España, Argentina y por todo el mundo.</p>
+              <p>Por teléfono. Con resultados reales.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">5</div><div class="slide-title">Lo Que Se Puede Abordar</div></div>
+            <div class="slide-body">
+              <p><strong>Lo que puede abordarse en una sesión:</strong></p>
+              <p>🌿 Pérdida del alma (sentirte como si algo se fuera hace mucho)<br>🌿 Trauma — incluyendo trauma ancestral y de linaje<br>🌿 Agotamiento espiritual y desconexión<br>🌿 Integración de medicina de plantas (ayahuasca, psilocibina)<br>🌿 Falta de propósito, dirección, o vitalidad<br>🌿 Lo que la terapia convencional no ha podido alcanzar</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">6</div><div class="slide-title">Soy Doris</div></div>
+            <div class="slide-body">
+              <p><strong>Soy Doris.</strong></p>
+              <p>Tengo más de 25 años de práctica chamánica.<br>Soy psicoterapeuta licenciada en Colorado (DORA).<br>Estudié en la Universidad Naropa — una de las instituciones más respetadas en psicología contemplativa.</p>
+              <p>Soy también herbolaria folk y practicante de AcuDetox.</p>
+              <p>Trabajo en inglés y español — desde el alma.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">7</div><div class="slide-title">¿Cómo Es Una Sesión?</div></div>
+            <div class="slide-body">
+              <p><strong>¿Cómo es una sesión por teléfono?</strong></p>
+              <p>→ Hablas desde tu espacio sagrado — tu casa, tu altar, donde te sientas segura<br>→ Abro el espacio sagrado e inicio el trabajo espiritual<br>→ Journeyo a los mundos no ordinarios en tu nombre<br>→ Te cuento lo que encontré — y lo integramos juntas<br>→ Recibes orientación y apoyo después de la sesión</p>
+              <p>No necesitas viajar a ningún lado.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">8</div><div class="slide-title">Para Las Mujeres Latinas</div></div>
+            <div class="slide-body">
+              <p><strong>Un mensaje para las mujeres latinas:</strong></p>
+              <p>Sabemos que llevamos heridas que no son solo nuestras.<br>Las heridas de nuestras madres. De nuestras abuelas. De generaciones enteras.</p>
+              <p>La sanación chamánica honra eso.<br>No borramos el pasado — lo sanamos de raíz.</p>
+              <p>Esto es tuyo. Fue siempre tuyo.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">9</div><div class="slide-title">¿Es Esto Para Ti?</div></div>
+            <div class="slide-body">
+              <p><strong>¿Esto es para ti si…?</strong></p>
+              <p>✦ Sientes que una parte de ti "no está" desde hace mucho tiempo<br>✦ Has buscado sanación de muchas formas y algo sigue faltando<br>✦ Quieres apoyo bilingüe — en inglés y español<br>✦ Te sientes llamada a un camino espiritual más profundo<br>✦ Quieres honrar la sabiduría ancestral en tu proceso de sanación</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-header"><div class="slide-num">10</div><div class="slide-title">CTA</div></div>
+            <div class="slide-body">
+              <p><strong>Empieza aquí.</strong></p>
+              <p>📞 Llama gratis — 30 minutos, sin compromiso<br><em>Una conversación real, con una sanadora real.</em></p>
+              <p>🔗 Link en la bio → @dorisvargas_</p>
+              <p><em>Sesiones remotas — todo el mundo<br>Inglés y Español</em></p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="caption-block">
+          <div class="caption-label">📝 Caption (en español)</div>
+          <div class="caption-text">Para la mujer que ha buscado sanación en muchos lugares — y aún siente que algo esencial está esperando ser encontrado.
+
+La sanación chamánica a distancia no es una versión de segunda clase. Es el camino ancestral: el espíritu no tiene fronteras.
+
+Llevo más de 25 años trabajando en este puente entre la psicoterapia licenciada y la práctica chamánica. Y lo hago en español, desde el corazón.
+
+Si esto resonó contigo — guarda esta publicación. Compártela con una amiga que lo necesite.
+
+Y cuando estés lista, ya sabes dónde encontrarme. 🌸
+
+Llamada de descubrimiento gratuita → link en la bio</div>
+        </div>
+
+        <div class="hashtag-block">
+          <div class="hashtag-label">🏷️ Hashtags</div>
+          <div class="hashtag-list">
+            <span class="hashtag">#SanaciónChamánica</span><span class="hashtag">#SanaciónADistancia</span><span class="hashtag">#ChamanismoFemenino</span><span class="hashtag">#SaludEspiritual</span><span class="hashtag">#MujeresLatinas</span><span class="hashtag">#EmboldeneWomenRise</span><span class="hashtag">#DorisVargas</span><span class="hashtag">#HealingEnEspañol</span><span class="hashtag">#PsicoterapiaHolística</span><span class="hashtag">#TerapiaEspiritual</span><span class="hashtag">#MedicinaAncestral</span><span class="hashtag">#TraumaAncestral</span><span class="hashtag">#RecuperaciónDelAlma</span><span class="hashtag">#MujeresQueSeHanan</span><span class="hashtag">#LatinaHealer</span><span class="hashtag">#ShamanicHealing</span><span class="hashtag">#BilingualHealer</span><span class="hashtag">#SaludMental</span><span class="hashtag">#EspiritualidadFemenina</span><span class="hashtag">#ComunidadLatina</span>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /carousel-6 -->
+
+    <!-- PRODUCTION NOTES -->
+    <div class="prod-notes" id="prod-notes">
+      <div class="section-label">Internal Reference</div>
+      <h2>Production Notes &amp; Strategy</h2>
+
+      <h3>📅 Recommended Posting Sequence</h3>
+      <table class="seq-table">
+        <thead>
+          <tr><th>#</th><th>Carousel</th><th>Strategy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>5 Signs You Need Soul Retrieval</td><td>Broadest reach, educational — start here</td></tr>
+          <tr><td>2</td><td>Why Distance Healing Works</td><td>Addresses objection before they ask</td></tr>
+          <tr><td>3</td><td>What Happens in a Remote Session</td><td>Trust-building, specific</td></tr>
+          <tr><td>4</td><td>From Therapy to Shamanic Healing</td><td>Therapy-adjacent audience</td></tr>
+          <tr><td>5</td><td>Plant Medicine Aftercare</td><td>Niche, high-value community</td></tr>
+          <tr><td>6</td><td>Sanación a Distancia (Spanish)</td><td>Dedicated Spanish-speaking post</td></tr>
+        </tbody>
+      </table>
+
+      <h3>📣 CTA Consistency</h3>
+      <p>All posts drive to: <strong>Book a free discovery call — link in bio</strong></p>
+      <p>Recommend adding a Calendly or booking link directly in bio.</p>
+
+      <h3>🏷️ Hashtag Strategy</h3>
+      <ul>
+        <li>Mix broad (<strong>#ShamanicHealing</strong>) with niche (<strong>#SoulRetrieval</strong>, <strong>#PlantMedicineIntegration</strong>)</li>
+        <li>Consistent brand tags every post: <strong>#EmboldeneWomenRise #DorisVargas #RemoteHealing</strong></li>
+        <li>Spanish post uses fully Spanish hashtag set</li>
+      </ul>
+
+      <h3>🎨 Design Notes</h3>
+      <ul>
+        <li>Keep text minimal per slide — these are <em>slides</em>, not essays</li>
+        <li>Prioritize readability on mobile</li>
+        <li>Consistent font system across all 6 carousels for brand cohesion</li>
+        <li>Natural photography over stock imagery whenever possible</li>
+        <li>Doris's face should appear in at least 1 slide per carousel (trust-builder)</li>
+      </ul>
+    </div>
+
+  </div><!-- /main-content -->
+
+  <footer>
+    <strong style="color:var(--gold)">Emboldened Women Rise</strong> — Doris Vargas, MA, LPC · Internal Review Document · April 2026
+  </footer>
+
+</body>
+</html>
