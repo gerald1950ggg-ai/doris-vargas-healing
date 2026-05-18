@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>90-Day Journey to Full Practice — Gantt Chart</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+  :root {
+    --amber: #D4920B;
+    --amber-light: #FDF3E0;
+    --emerald: #2D8B55;
+    --emerald-light: #E8F5EE;
+    --violet: #6B3FA0;
+    --violet-light: #F0E8F8;
+    --crimson: #C0392B;
+    --crimson-light: #FDEAEA;
+    --sky: #2980B9;
+    --sky-light: #EBF5FB;
+    --warm-brown: #6D4C2E;
+    --cream: #FDFBF7;
+    --border: #E8E0D6;
+    --text: #2C1810;
+    --text-muted: #7A6B5E;
+    --milestone-gold: #D4920B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    padding: 40px;
+    min-width: 1100px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 36px;
+    position: relative;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--warm-brown);
+    margin-bottom: 6px;
+  }
+
+  .header .subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  .header .decorative {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 18px;
+    opacity: 0.5;
+  }
+
+  /* Month headers */
+  .month-bar {
+    display: grid;
+    grid-template-columns: 220px repeat(12, 1fr);
+    margin-bottom: 0;
+  }
+
+  .month-bar .label-spacer {
+    background: transparent;
+  }
+
+  .month-header {
+    text-align: center;
+    padding: 10px 0;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 3px solid;
+  }
+
+  .month-header.m1 {
+    grid-column: span 4;
+    background: var(--amber-light);
+    color: var(--amber);
+    border-color: var(--amber);
+  }
+
+  .month-header.m2 {
+    grid-column: span 4;
+    background: var(--emerald-light);
+    color: var(--emerald);
+    border-color: var(--emerald);
+  }
+
+  .month-header.m3 {
+    grid-column: span 4;
+    background: var(--violet-light);
+    color: var(--violet);
+    border-color: var(--violet);
+  }
+
+  /* Week headers */
+  .week-bar {
+    display: grid;
+    grid-template-columns: 220px repeat(12, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .week-bar .label-spacer {
+    background: transparent;
+  }
+
+  .week-num {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 6px 0;
+    border-left: 1px solid var(--border);
+  }
+
+  /* Category headers */
+  .category-row {
+    display: grid;
+    grid-template-columns: 220px repeat(12, 1fr);
+    background: var(--warm-brown);
+    color: white;
+  }
+
+  .category-label {
+    padding: 8px 16px;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .category-label .icon { font-size: 14px; }
+
+  .category-fill {
+    grid-column: span 12;
+  }
+
+  /* Task rows */
+  .task-row {
+    display: grid;
+    grid-template-columns: 220px repeat(12, 1fr);
+    border-bottom: 1px solid var(--border);
+    min-height: 38px;
+    position: relative;
+  }
+
+  .task-row:hover {
+    background: rgba(109, 76, 46, 0.04);
+  }
+
+  .task-label {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .task-label .dep { font-size: 10px; color: var(--text-muted); margin-left: 6px; }
+
+  .cell {
+    border-left: 1px solid var(--border);
+    position: relative;
+  }
+
+  /* Bars */
+  .bar {
+    position: absolute;
+    top: 8px;
+    height: 22px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: white;
+    z-index: 2;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+
+  .bar.amber { background: linear-gradient(135deg, var(--amber), #E8A317); }
+  .bar.emerald { background: linear-gradient(135deg, var(--emerald), #38A169); }
+  .bar.violet { background: linear-gradient(135deg, var(--violet), #8B5FBF); }
+  .bar.crimson { background: linear-gradient(135deg, var(--crimson), #E74C3C); }
+  .bar.sky { background: linear-gradient(135deg, var(--sky), #3498DB); }
+
+  /* Milestones */
+  .milestone-row {
+    display: grid;
+    grid-template-columns: 220px repeat(12, 1fr);
+    min-height: 44px;
+    border-bottom: 2px solid var(--milestone-gold);
+    background: linear-gradient(to right, var(--amber-light), transparent 30%);
+  }
+
+  .milestone-label {
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--milestone-gold);
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .milestone-cell {
+    border-left: 1px solid var(--border);
+    position: relative;
+  }
+
+  .diamond {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--milestone-gold);
+    transform: rotate(45deg);
+    top: 10px;
+    left: calc(50% - 10px);
+    border-radius: 3px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .diamond-label {
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--milestone-gold);
+    white-space: nowrap;
+  }
+
+  /* Rhythm section */
+  .rhythm-section {
+    margin-top: 28px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+  }
+
+  .rhythm-header {
+    background: linear-gradient(135deg, var(--warm-brown), #8B6840);
+    color: white;
+    padding: 12px 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rhythm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .rhythm-card {
+    padding: 16px 20px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rhythm-card:nth-child(3n) { border-right: none; }
+  .rhythm-card:nth-last-child(-n+3) { border-bottom: none; }
+
+  .rhythm-card .freq {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .rhythm-card .freq.weekly { color: var(--emerald); }
+  .rhythm-card .freq.biweekly { color: var(--sky); }
+  .rhythm-card .freq.monthly { color: var(--violet); }
+  .rhythm-card .freq.ongoing { color: var(--amber); }
+
+  .rhythm-card .task-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .rhythm-card .detail {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .rhythm-card .dots {
+    margin-top: 8px;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .rhythm-card .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+
+  .rhythm-card .dot.weekly-dot { background: var(--emerald); }
+  .rhythm-card .dot.biweekly-dot { background: var(--sky); }
+  .rhythm-card .dot.monthly-dot { background: var(--violet); }
+  .rhythm-card .dot.ongoing-dot { background: var(--amber); }
+
+  .rhythm-card .dot.future { opacity: 0.25; }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .legend-swatch {
+    width: 16px;
+    height: 10px;
+    border-radius: 3px;
+  }
+
+  .legend-diamond {
+    width: 10px;
+    height: 10px;
+    background: var(--milestone-gold);
+    transform: rotate(45deg);
+    border-radius: 2px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  @media print {
+    body { padding: 20px; background: white; }
+    .task-row:hover { background: transparent; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>90-Day Journey to Full Practice</h1>
+  <div class="subtitle">Doris Vargas Wellness — Remote Shamanic Healing Practice Build Plan</div>
+  <div class="decorative">🪶 ─── 🌿 ─── 🦅 ─── 🌿 ─── 🪶</div>
+</div>
+
+<!-- Month Headers -->
+<div class="month-bar">
+  <div class="label-spacer"></div>
+  <div class="month-header m1">Month 1 — Launch</div>
+  <div class="month-header m2">Month 2 — Build Momentum</div>
+  <div class="month-header m3">Month 3 — Full Practice</div>
+</div>
+
+<!-- Week Headers -->
+<div class="week-bar">
+  <div class="label-spacer"></div>
+  <div class="week-num">W1</div>
+  <div class="week-num">W2</div>
+  <div class="week-num">W3</div>
+  <div class="week-num">W4</div>
+  <div class="week-num">W5</div>
+  <div class="week-num">W6</div>
+  <div class="week-num">W7</div>
+  <div class="week-num">W8</div>
+  <div class="week-num">W9</div>
+  <div class="week-num">W10</div>
+  <div class="week-num">W11</div>
+  <div class="week-num">W12</div>
+</div>
+
+<!-- MILESTONES -->
+<div class="milestone-row">
+  <div class="milestone-label">🔶 Milestones</div>
+  <div class="milestone-cell"></div>
+  <div class="milestone-cell"></div>
+  <div class="milestone-cell"></div>
+  <div class="milestone-cell" style="position:relative;">
+    <div class="diamond"></div>
+    <div class="diamond-label">First 3 clients</div>
+  </div>
+  <div class="milestone-cell"></div>
+  <div class="milestone-cell"></div>
+  <div class="milestone-cell"></div>
+  <div class="milestone-cell" style="position:relative;">
+    <div class="diamond"></div>
+    <div class="diamond-label">8 clients/wk</div>
+  </div>
+  <div class="milestone-cell"></div>
+  <div class="milestone-cell"></div>
+  <div class="milestone-cell" style="position:relative;">
+    <div class="diamond"></div>
+    <div class="diamond-label">Waitlist forming</div>
+  </div>
+  <div class="milestone-cell" style="position:relative;">
+    <div class="diamond"></div>
+    <div class="diamond-label">16 clients/wk 🎯</div>
+  </div>
+</div>
+
+<!-- FOUNDATION -->
+<div class="category-row">
+  <div class="category-label"><span class="icon">🏗️</span> Foundation</div>
+  <div class="category-fill"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">Bilingual website go-live</div>
+  <div class="cell" style="position:relative;"><div class="bar amber" style="left:4px; width:calc(200% - 8px);">W1–2</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">Lead magnet setup (EN + ES)</div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar amber" style="left:4px; width:calc(100% - 8px);">W2</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">Mailchimp email capture</div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar amber" style="left:4px; width:calc(100% - 8px);">W2</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">Calendly booking setup</div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar amber" style="left:4px; width:calc(100% - 8px);">W2</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">Google Business Profile</div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar amber" style="left:4px; width:calc(200% - 8px);">W2–3</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<!-- CONTENT -->
+<div class="category-row">
+  <div class="category-label"><span class="icon">✨</span> Content</div>
+  <div class="category-fill"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">First 2 Instagram carousels</div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar emerald" style="left:4px; width:calc(200% - 8px);">W2–3</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">Collect + publish testimonials</div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar emerald" style="left:4px; width:calc(400% - 8px);">W4–7</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">First email newsletter</div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar emerald" style="left:4px; width:calc(100% - 8px);">W5</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<!-- DIRECTORIES -->
+<div class="category-row">
+  <div class="category-label"><span class="icon">📋</span> Directories</div>
+  <div class="category-fill"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">First 10 directory listings</div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar sky" style="left:4px; width:calc(300% - 8px);">W2–4</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">Remaining 22 directories</div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar sky" style="left:4px; width:calc(400% - 8px);">W5–8</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">Optimize GBP (photos + reviews)</div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar sky" style="left:4px; width:calc(300% - 8px);">W6–8</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<!-- REFERRAL NETWORK -->
+<div class="category-row">
+  <div class="category-label"><span class="icon">🤝</span> Referral Network</div>
+  <div class="category-fill"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">First 10 partner outreach</div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar violet" style="left:4px; width:calc(300% - 8px);">W3–5</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">Next 20 partners</div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar violet" style="left:4px; width:calc(400% - 8px);">W6–9</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<!-- DELIVERY -->
+<div class="category-row">
+  <div class="category-label"><span class="icon">📞</span> Client Delivery</div>
+  <div class="category-fill"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">Discovery calls begin</div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar crimson" style="left:4px; width:calc(1000% - 8px);">W3 → ongoing</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">Referral flywheel active</div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar crimson" style="left:4px; width:calc(400% - 8px);">W9–12</div></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+</div>
+
+<div class="task-row">
+  <div class="task-label">Waitlist building</div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell"></div>
+  <div class="cell" style="position:relative;"><div class="bar crimson" style="left:4px; width:calc(200% - 8px);">W11–12</div></div>
+  <div class="cell"></div>
+</div>
+
+<!-- Legend -->
+<div class="legend" style="margin-top: 16px;">
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--amber);"></div> Foundation</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--emerald);"></div> Content</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--sky);"></div> Directories</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--violet);"></div> Referral Network</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--crimson);"></div> Client Delivery</div>
+  <div class="legend-item"><div class="legend-diamond"></div> Milestone</div>
+</div>
+
+<!-- WEEKLY RHYTHM SECTION -->
+<div class="rhythm-section">
+  <div class="rhythm-header">🥁 Weekly Rhythm — Recurring Activities</div>
+  <div class="rhythm-grid">
+
+    <div class="rhythm-card">
+      <div class="freq weekly">2× per week</div>
+      <div class="task-name">Instagram Carousels</div>
+      <div class="detail">4 pillars: Education, Testimonials, Behind-the-scenes, Spiritual guidance</div>
+      <div class="dots">
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+      </div>
+    </div>
+
+    <div class="rhythm-card">
+      <div class="freq biweekly">Every 2 weeks</div>
+      <div class="task-name">Referral Partner Follow-up</div>
+      <div class="detail">Check in with active partners, nurture relationships, share client wins</div>
+      <div class="dots">
+        <div class="dot biweekly-dot"></div>
+        <div class="dot biweekly-dot"></div>
+        <div class="dot biweekly-dot"></div>
+        <div class="dot biweekly-dot"></div>
+        <div class="dot biweekly-dot"></div>
+        <div class="dot biweekly-dot"></div>
+      </div>
+    </div>
+
+    <div class="rhythm-card">
+      <div class="freq monthly">Monthly</div>
+      <div class="task-name">Email Newsletter</div>
+      <div class="detail">Value-first: healing tips, client stories (with permission), seasonal wisdom</div>
+      <div class="dots">
+        <div class="dot monthly-dot"></div>
+        <div class="dot monthly-dot"></div>
+        <div class="dot monthly-dot"></div>
+      </div>
+    </div>
+
+    <div class="rhythm-card">
+      <div class="freq weekly">Weekly</div>
+      <div class="task-name">Directory Monitoring</div>
+      <div class="detail">Check listing accuracy, respond to reviews, update photos/hours</div>
+      <div class="dots">
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+        <div class="dot weekly-dot"></div><div class="dot weekly-dot"></div>
+      </div>
+    </div>
+
+    <div class="rhythm-card">
+      <div class="freq ongoing">Ongoing</div>
+      <div class="task-name">Discovery Calls + Sessions</div>
+      <div class="detail">Free 30-min discovery → 60-min paid sessions. Phone, remote, worldwide.</div>
+      <div class="dots">
+        <div class="dot ongoing-dot"></div><div class="dot ongoing-dot"></div><div class="dot ongoing-dot"></div>
+        <div class="dot ongoing-dot"></div><div class="dot ongoing-dot"></div><div class="dot ongoing-dot"></div>
+        <div class="dot ongoing-dot"></div><div class="dot ongoing-dot"></div><div class="dot ongoing-dot"></div>
+        <div class="dot ongoing-dot"></div><div class="dot ongoing-dot"></div><div class="dot ongoing-dot"></div>
+      </div>
+    </div>
+
+    <div class="rhythm-card">
+      <div class="freq monthly">Monthly</div>
+      <div class="task-name">Google Business Optimization</div>
+      <div class="detail">Fresh photos, respond to reviews, update services, seasonal posts</div>
+      <div class="dots">
+        <div class="dot monthly-dot"></div>
+        <div class="dot monthly-dot"></div>
+        <div class="dot monthly-dot"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  🪶 Path to Abundant Shamanic Practice — Doris Vargas Wellness 🪶
+</div>
+
+</body>
+</html>
